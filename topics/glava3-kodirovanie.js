@@ -265,6 +265,39 @@ window.registerTopic({
           </div>
         </div>
 
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 225" role="img" aria-label="Сравнение цветовых моделей RGB для экранов и CMYK для печати">
+            <!-- RGB panel -->
+            <rect x="10" y="10" width="300" height="205" rx="12" fill="#0d1619" stroke="var(--border-default)" stroke-width="1.2"/>
+            <text x="160" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#e8f3f2">RGB — экран (излучение)</text>
+            <g style="mix-blend-mode: screen;">
+              <circle cx="132" cy="108" r="46" fill="#ff2a2a"/>
+              <circle cx="188" cy="108" r="46" fill="#1fe046"/>
+              <circle cx="160" cy="152" r="46" fill="#2563ff"/>
+            </g>
+            <text x="96" y="100" font-size="12" font-weight="700" fill="#ffffff">R</text>
+            <text x="214" y="100" font-size="12" font-weight="700" fill="#ffffff">G</text>
+            <text x="156" y="182" font-size="12" font-weight="700" fill="#ffffff">B</text>
+            <text x="160" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d1619">Белый</text>
+            <text x="160" y="206" text-anchor="middle" font-size="11" fill="#8eaab0">#000000 чёрный → #FFFFFF белый</text>
+
+            <!-- CMYK panel -->
+            <rect x="330" y="10" width="300" height="205" rx="12" fill="#ffffff" stroke="var(--border-default)" stroke-width="1.2"/>
+            <text x="480" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0e2427">CMYK — печать (поглощение)</text>
+            <g style="mix-blend-mode: multiply;">
+              <circle cx="452" cy="108" r="46" fill="#00d5ff"/>
+              <circle cx="508" cy="108" r="46" fill="#ff2ea6"/>
+              <circle cx="480" cy="152" r="46" fill="#ffe600"/>
+            </g>
+            <text x="416" y="100" font-size="12" font-weight="700" fill="#0e2427">C</text>
+            <text x="534" y="100" font-size="12" font-weight="700" fill="#0e2427">M</text>
+            <text x="476" y="182" font-size="12" font-weight="700" fill="#0e2427">Y</text>
+            <text x="480" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">K (чёрн.)</text>
+            <text x="480" y="206" text-anchor="middle" font-size="11" fill="#466065">Краски на белой бумаге гасят свет</text>
+          </svg>
+          <figcaption>Сложение лучей в RGB (монитор) даёт белый цвет; наложение красок в CMYK (принтер) поглощает свет и даёт чёрный.</figcaption>
+        </figure>
+
         <div class="callout callout-info">
           <strong>Примеры задач на графику:</strong><br>
           • Рисунок <code>10 × 10</code> пикселей, палитра <code>256</code> цветов (<code>n = 8 бит</code>): <code>V = 10 × 10 × 8 =</code> <strong>800 бит</strong> (100 байт).<br>
@@ -289,6 +322,48 @@ window.registerTopic({
           <li><strong>Аудиокодеки</strong> бывают <strong>с сохранением качества</strong> (без потерь) и <strong>с потерей качества</strong> (сильное сжатие).</li>
           <li><strong>Форматы звука:</strong> <code>MIDI</code> (команды управления музыкальными инструментами и синтеза), <code>WAV</code> (запись звуковой волны, стандартные системные звуки Windows), <code>MP3</code> (<em>MPEG 1 Audio Layer 3</em> — сжатый качественный звук).</li>
         </ul>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 190" role="img" aria-label="Дискретизация аналоговой звуковой волны в ступенчатый цифровой сигнал">
+            <text x="16" y="22" font-size="13.5" class="svg-title">Дискретизация звука (АЦП): непрерывная волна → цифровые отсчёты</text>
+            <!-- Axes -->
+            <line x1="48" y1="152" x2="610" y2="152" stroke="var(--border-strong)" stroke-width="1.5"/>
+            <line x1="48" y1="38" x2="48" y2="152" stroke="var(--border-strong)" stroke-width="1.5"/>
+            <text x="14" y="50" font-size="11" class="svg-muted">Ампл.</text>
+            <text x="576" y="170" font-size="11" class="svg-muted">Время t</text>
+            <!-- Vertical T grid -->
+            <g stroke="var(--border-subtle)" stroke-dasharray="3 3" stroke-width="1">
+              <line x1="110" y1="42" x2="110" y2="152"/><line x1="172" y1="42" x2="172" y2="152"/>
+              <line x1="234" y1="42" x2="234" y2="152"/><line x1="296" y1="42" x2="296" y2="152"/>
+              <line x1="358" y1="42" x2="358" y2="152"/><line x1="420" y1="42" x2="420" y2="152"/>
+              <line x1="482" y1="42" x2="482" y2="152"/><line x1="544" y1="42" x2="544" y2="152"/>
+            </g>
+            <!-- Stepped digital signal -->
+            <path d="M48 118 H110 V76 H172 V54 H234 V82 H296 V126 H358 V142 H420 V106 H482 V68 H544 V94 H596"
+                  fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+            <!-- Smooth analog wave -->
+            <path d="M48 118 C85 88, 125 46, 185 52 C245 58, 285 138, 355 142 C425 146, 465 62, 525 68 C555 72, 575 88, 596 102"
+                  fill="none" stroke="var(--accent-secondary)" stroke-width="2" stroke-dasharray="6 4"/>
+            <!-- Sample dots -->
+            <g fill="var(--accent)">
+              <circle cx="48" cy="118" r="3.5"/><circle cx="110" cy="76" r="3.5"/><circle cx="172" cy="54" r="3.5"/>
+              <circle cx="234" cy="82" r="3.5"/><circle cx="296" cy="126" r="3.5"/><circle cx="358" cy="142" r="3.5"/>
+              <circle cx="420" cy="106" r="3.5"/><circle cx="482" cy="68" r="3.5"/><circle cx="544" cy="94" r="3.5"/>
+            </g>
+            <!-- Time labels -->
+            <g font-size="11" text-anchor="middle" class="svg-mono" fill="var(--text-muted)">
+              <text x="48" y="168">0</text><text x="110" y="168">T</text><text x="172" y="168">2T</text>
+              <text x="234" y="168">3T</text><text x="296" y="168">4T</text><text x="358" y="168">5T</text>
+              <text x="420" y="168">6T</text><text x="482" y="168">7T</text><text x="544" y="168">8T</text>
+            </g>
+            <!-- Legend -->
+            <line x1="420" y1="20" x2="444" y2="20" stroke="var(--accent-secondary)" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="450" y="24" font-size="11" class="svg-muted">аналог</text>
+            <line x1="508" y1="20" x2="532" y2="20" stroke="var(--accent)" stroke-width="2.4"/>
+            <text x="538" y="24" font-size="11" class="svg-muted">цифра (АЦП)</text>
+          </svg>
+          <figcaption>Чем меньше шаг дискретизации T (выше частота), тем ближе ступенчатый цифровой сигнал к исходной звуковой волне.</figcaption>
+        </figure>
 
         <h3>Кодирование видеоинформации</h3>
         <p>Видеосигнал разделяется на <strong>звуковую</strong> и <strong>графическую</strong> составляющие, которые кодируются отдельно и затем синхронно объединяются. Видео состоит из быстрой смены неподвижных кадров: <strong class="hl recall">25 кадров/сек</strong> — стандартная съёмка и телевидение; <strong class="hl recall">30 кадров/сек</strong> — широкоэкранное видео.</p>

@@ -68,6 +68,50 @@ window.registerTopic({
         </ul>
 
         <h3>Выделение и навигация с клавиатуры</h3>
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 215" role="img" aria-label="Сетка Excel: активная ячейка B2 и прямоугольный диапазон D2:F4">
+            <text x="16" y="22" font-size="13.5" class="svg-title">Ячейка B2 и прямоугольный диапазон D2:F4</text>
+            <!-- Column headers -->
+            <g font-size="12" text-anchor="middle" class="svg-mono" fill="var(--text-muted)">
+              <rect x="64" y="34" width="90" height="24" class="svg-box"/><text x="109" y="50">A</text>
+              <rect x="154" y="34" width="90" height="24" class="svg-box"/><text x="199" y="50">B</text>
+              <rect x="244" y="34" width="90" height="24" class="svg-box"/><text x="289" y="50">C</text>
+              <rect x="334" y="34" width="90" height="24" class="svg-box"/><text x="379" y="50">D</text>
+              <rect x="424" y="34" width="90" height="24" class="svg-box"/><text x="469" y="50">E</text>
+              <rect x="514" y="34" width="90" height="24" class="svg-box"/><text x="559" y="50">F</text>
+            </g>
+            <!-- Row headers + base grid -->
+            <g font-size="12" text-anchor="middle" class="svg-mono" fill="var(--text-muted)">
+              <rect x="24" y="58" width="40" height="28" class="svg-box"/><text x="44" y="76">1</text>
+              <rect x="24" y="86" width="40" height="28" class="svg-box"/><text x="44" y="104">2</text>
+              <rect x="24" y="114" width="40" height="28" class="svg-box"/><text x="44" y="132">3</text>
+              <rect x="24" y="142" width="40" height="28" class="svg-box"/><text x="44" y="160">4</text>
+              <rect x="24" y="170" width="40" height="28" class="svg-box"/><text x="44" y="188">5</text>
+            </g>
+            <!-- Grid lines -->
+            <rect x="64" y="58" width="540" height="140" class="svg-box-surface"/>
+            <g stroke="var(--border-subtle)" stroke-width="1">
+              <line x1="154" y1="58" x2="154" y2="198"/><line x1="244" y1="58" x2="244" y2="198"/>
+              <line x1="334" y1="58" x2="334" y2="198"/><line x1="424" y1="58" x2="424" y2="198"/>
+              <line x1="514" y1="58" x2="514" y2="198"/>
+              <line x1="64" y1="86" x2="604" y2="86"/><line x1="64" y1="114" x2="604" y2="114"/>
+              <line x1="64" y1="142" x2="604" y2="142"/><line x1="64" y1="170" x2="604" y2="170"/>
+            </g>
+            <!-- Active cell B2 -->
+            <g class="svg-node">
+              <rect x="154" y="86" width="90" height="28" class="svg-box-info" stroke="var(--semantic-info)" stroke-width="2.2"/>
+              <text x="199" y="105" text-anchor="middle" font-size="13" class="svg-mono" fill="var(--semantic-info)">B2</text>
+              <rect x="240" y="110" width="7" height="7" fill="var(--semantic-info)"/>
+            </g>
+            <!-- Range D2:F4 -->
+            <g class="svg-node">
+              <rect x="334" y="86" width="270" height="84" class="svg-box-pos" stroke="var(--semantic-pos)" stroke-width="2.2"/>
+              <text x="469" y="124" text-anchor="middle" font-size="14" class="svg-mono" fill="var(--semantic-pos)">D2:F4</text>
+              <text x="469" y="146" text-anchor="middle" font-size="11.5" fill="var(--semantic-pos)">3 строки × 3 столбца = 9 ячеек</text>
+            </g>
+          </svg>
+          <figcaption>B2 — одна активная ячейка (с маркером заполнения в правом нижнем углу); D2:F4 — прямоугольный диапазон через двоеточие.</figcaption>
+        </figure>
         <div class="grid-2">
           <div class="subcard">
             <div class="subcard-title">Способы выделения</div>
@@ -182,6 +226,34 @@ window.registerTopic({
           <strong>Правило знака <code>$</code>:</strong> знак <code>$</code> всегда ставится <strong class="recall">ПЕРЕД</strong> той частью адреса, которую нужно закрепить (перед буквой столбца и/или перед номером строки), а не после неё!
         </div>
 
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 190" role="img" aria-label="Три вида ссылок в Excel: относительная, абсолютная и смешанная">
+            <text x="16" y="22" font-size="13.5" class="svg-title">Три вида ссылок при копировании формулы</text>
+            <g class="svg-node">
+              <rect x="16" y="36" width="608" height="44" rx="9" class="svg-box-info"/>
+              <text x="32" y="55" font-size="12" font-weight="700" fill="var(--semantic-info)">ОТНОСИТЕЛЬНАЯ</text>
+              <text x="32" y="72" font-size="11" class="svg-muted">Столбец и строка меняются при копировании</text>
+              <text x="410" y="65" font-size="18" class="svg-mono" fill="var(--semantic-info)">A1</text>
+              <text x="480" y="64" font-size="11.5" class="svg-muted">→ B2, C3…</text>
+            </g>
+            <g class="svg-node">
+              <rect x="16" y="88" width="608" height="44" rx="9" class="svg-box-pos"/>
+              <text x="32" y="107" font-size="12" font-weight="700" fill="var(--semantic-pos)">АБСОЛЮТНАЯ</text>
+              <text x="32" y="124" font-size="11" class="svg-muted">Закреплены и столбец, и строка — не меняется</text>
+              <text x="410" y="117" font-size="18" class="svg-mono" fill="var(--semantic-pos)">$A$1</text>
+              <text x="480" y="116" font-size="11.5" class="svg-muted">→ всегда $A$1</text>
+            </g>
+            <g class="svg-node">
+              <rect x="16" y="140" width="608" height="44" rx="9" class="svg-box-warn"/>
+              <text x="32" y="159" font-size="12" font-weight="700" fill="var(--semantic-warn)">СМЕШАННАЯ</text>
+              <text x="32" y="176" font-size="11" class="svg-muted">Закреплена только одна часть адреса</text>
+              <text x="410" y="169" font-size="17" class="svg-mono" fill="var(--semantic-warn)">$A1 &nbsp; A$1</text>
+              <text x="530" y="168" font-size="11" class="svg-muted">стлб / стр</text>
+            </g>
+          </svg>
+          <figcaption>Знак $ «замораживает» только ту координату, которая идёт сразу после него.</figcaption>
+        </figure>
+
         <div class="box-blue">
           <div class="box-title">Пример копирования формулы со ссылкой на курс валюты (<code>=$A$1*E3</code>)</div>
           <p style="margin: 0 0 6px;">В ячейке <code>A1</code> хранится курс <code>8,6169</code>, а в столбце <code>E</code> — стоимость товаров. В <code>F3</code> вводим <code>=$A$1*E3</code> и протягиваем вниз до <code>F6</code>:</p>
@@ -280,6 +352,37 @@ window.registerTopic({
           </tbody>
         </table>
 
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 160" role="img" aria-label="Как Excel хранит и вычитает дату и время">
+            <text x="16" y="22" font-size="13.5" class="svg-title">Дата — целая часть числа, время — дробная часть суток</text>
+            <g class="svg-node">
+              <rect x="16" y="38" width="232" height="44" rx="9" class="svg-box-info"/>
+              <text x="132" y="57" text-anchor="middle" font-size="12.5" class="svg-mono" fill="var(--semantic-info)">06.07.2026 00:00</text>
+              <text x="132" y="74" text-anchor="middle" font-size="11" class="svg-muted">целое число дней (начало суток)</text>
+            </g>
+            <g class="svg-node">
+              <rect x="262" y="45" width="116" height="30" rx="15" class="svg-box-warn"/>
+              <text x="320" y="65" text-anchor="middle" font-size="12" class="svg-mono" fill="var(--semantic-warn)">− 12:00 (0,5)</text>
+            </g>
+            <g class="svg-node">
+              <rect x="392" y="38" width="232" height="44" rx="9" class="svg-box-pos"/>
+              <text x="508" y="57" text-anchor="middle" font-size="12.5" class="svg-mono" fill="var(--semantic-pos)">05.07.2026 12:00</text>
+              <text x="508" y="74" text-anchor="middle" font-size="11" class="svg-muted">полдень предыдущего дня</text>
+            </g>
+            <!-- Timeline bar -->
+            <line x1="40" y1="122" x2="600" y2="122" stroke="var(--border-strong)" stroke-width="2"/>
+            <circle cx="90" cy="122" r="5" fill="var(--text-muted)"/>
+            <text x="90" y="144" text-anchor="middle" font-size="11" class="svg-mono" fill="var(--text-muted)">05.07 00:00</text>
+            <circle cx="320" cy="122" r="6" fill="var(--semantic-pos)"/>
+            <text x="320" y="144" text-anchor="middle" font-size="11.5" class="svg-mono" fill="var(--semantic-pos)">05.07 12:00</text>
+            <circle cx="550" cy="122" r="6" fill="var(--semantic-info)"/>
+            <text x="550" y="144" text-anchor="middle" font-size="11.5" class="svg-mono" fill="var(--semantic-info)">06.07 00:00</text>
+            <path d="M544 114 Q435 92 328 114" fill="none" stroke="var(--accent-secondary)" stroke-width="2" stroke-dasharray="4 3"/>
+            <polygon points="324,115 335,109 334,119" fill="var(--accent-secondary)"/>
+          </svg>
+          <figcaption>Вычитание 12 часов (0,5 суток) из чистой даты сдвигает значение на полдень предыдущего дня.</figcaption>
+        </figure>
+
         <div class="callout callout-warn">
           <strong>Важное правило отображения:</strong><br>
           1) Если у ячейки стоит формат только даты, время <code>12:00</code> может быть <strong>скрыто</strong> (покажет <code>05.07.2026</code>), хотя остаётся внутри значения — выберите формат даты и времени (например, <code>dd.mm.yyyy hh:mm</code>).<br>
@@ -311,6 +414,48 @@ window.registerTopic({
         </div>
 
         <h3>Пять основных элементов диаграммы</h3>
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 220" role="img" aria-label="Элементы гистограммы Excel: заголовок, область построения, оси, сетка, ряд и легенда">
+            <!-- Chart outer frame -->
+            <rect x="12" y="10" width="616" height="200" rx="10" class="svg-box-surface"/>
+            <!-- Title -->
+            <rect x="176" y="20" width="248" height="24" rx="6" class="svg-box-accent"/>
+            <text x="300" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-heading)">1. Заголовок диаграммы</text>
+            <!-- Plot area -->
+            <rect x="76" y="54" width="388" height="122" rx="4" class="svg-box"/>
+            <text x="380" y="70" font-size="10.5" class="svg-muted">2. Область построения</text>
+            <!-- Horizontal gridlines -->
+            <g stroke="var(--border-default)" stroke-dasharray="3 3" stroke-width="1">
+              <line x1="76" y1="84" x2="464" y2="84"/>
+              <line x1="76" y1="114" x2="464" y2="114"/>
+              <line x1="76" y1="144" x2="464" y2="144"/>
+            </g>
+            <!-- Axes -->
+            <line x1="76" y1="54" x2="76" y2="176" stroke="var(--text-heading)" stroke-width="1.8"/>
+            <line x1="76" y1="176" x2="464" y2="176" stroke="var(--text-heading)" stroke-width="1.8"/>
+            <text x="38" y="120" text-anchor="middle" font-size="11" font-weight="600" class="svg-muted" transform="rotate(-90 38 120)">4. Ось Y</text>
+            <text x="270" y="198" text-anchor="middle" font-size="11" font-weight="600" class="svg-muted">4. Ось X (категории I – V)</text>
+            <!-- Bars (Series) -->
+            <g class="svg-node">
+              <rect x="102" y="78" width="44" height="98" rx="4" fill="var(--accent)" opacity="0.88"/>
+              <rect x="172" y="88" width="44" height="88" rx="4" fill="var(--accent)" opacity="0.88"/>
+              <rect x="242" y="98" width="44" height="78" rx="4" fill="var(--accent)" opacity="0.88"/>
+              <rect x="312" y="138" width="44" height="38" rx="4" fill="var(--accent)" opacity="0.88"/>
+              <rect x="382" y="144" width="44" height="32" rx="4" fill="var(--accent)" opacity="0.88"/>
+            </g>
+            <text x="270" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-ink)">5. Ряд данных (один цвет)</text>
+            <!-- Legend -->
+            <g class="svg-node">
+              <rect x="480" y="74" width="134" height="76" rx="8" class="svg-box-info"/>
+              <text x="547" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--semantic-info)">3. Легенда</text>
+              <rect x="494" y="106" width="14" height="10" rx="2" fill="var(--accent)"/>
+              <text x="514" y="115" font-size="10.5" class="svg-text">Ряд 1</text>
+              <rect x="494" y="124" width="14" height="10" rx="2" fill="var(--accent-secondary)"/>
+              <text x="514" y="133" font-size="10.5" class="svg-text">Ряд 2</text>
+            </g>
+          </svg>
+          <figcaption>На диаграмме обязательно есть хотя бы один ряд данных; по умолчанию показаны только горизонтальные линии сетки.</figcaption>
+        </figure>
         <table>
           <thead>
             <tr><th style="width: 26%;">Элемент</th><th>Назначение и особенности</th></tr>
@@ -383,6 +528,39 @@ window.registerTopic({
             <li><strong>Правило:</strong> <strong class="recall">чем ближе <code>R²</code> к 1</strong> (например, <code>R² = 0,9999</code>), тем выше точность модели и надёжнее прогноз.</li>
           </ul>
         </div>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 195" role="img" aria-label="Регрессионная модель: тренд, восстановление значения, экстраполяция и коэффициент R²">
+            <text x="16" y="22" font-size="13.5" class="svg-title">Тренд, восстановление значения и экстраполяция</text>
+            <!-- Zones -->
+            <rect x="52" y="38" width="350" height="122" rx="4" class="svg-box-info" opacity="0.55"/>
+            <text x="227" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="var(--semantic-info)">Экспериментальный интервал (восстановление)</text>
+            <rect x="402" y="38" width="198" height="122" rx="4" class="svg-box-warn" opacity="0.55"/>
+            <text x="501" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="var(--semantic-warn)">Экстраполяция (прогноз →)</text>
+            <!-- Axes -->
+            <line x1="52" y1="160" x2="604" y2="160" stroke="var(--text-heading)" stroke-width="1.6"/>
+            <line x1="52" y1="38" x2="52" y2="160" stroke="var(--text-heading)" stroke-width="1.6"/>
+            <line x1="402" y1="38" x2="402" y2="160" stroke="var(--border-strong)" stroke-width="1.4" stroke-dasharray="4 4"/>
+            <!-- Trendline -->
+            <path d="M72 146 Q240 124 402 88" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+            <path d="M402 88 Q495 66 576 46" fill="none" stroke="var(--accent-secondary)" stroke-width="2.6" stroke-dasharray="7 4"/>
+            <!-- Experimental dots -->
+            <g fill="var(--text-heading)">
+              <circle cx="84" cy="144" r="4"/><circle cx="136" cy="136" r="4"/>
+              <circle cx="192" cy="131" r="4"/><circle cx="248" cy="120" r="4"/>
+              <circle cx="304" cy="109" r="4"/><circle cx="356" cy="99" r="4"/>
+              <circle cx="396" cy="89" r="4"/>
+            </g>
+            <!-- Extrapolated forecast dot -->
+            <circle cx="532" cy="56" r="5" fill="var(--accent-secondary)"/>
+            <text x="532" y="77" text-anchor="middle" font-size="11" class="svg-mono" fill="var(--semantic-warn)">прогноз</text>
+            <!-- R^2 badge -->
+            <rect x="74" y="70" width="118" height="32" rx="7" class="svg-box-pos"/>
+            <text x="133" y="91" text-anchor="middle" font-size="12.5" class="svg-mono" fill="var(--semantic-pos)">R² = 0,9999</text>
+            <text x="328" y="180" text-anchor="middle" font-size="11" class="svg-muted">Независимая переменная (например, годы 1951–2021 → прогноз на будущее)</text>
+          </svg>
+          <figcaption>Точки почти лежат на линии тренда (R² близко к 1), поэтому модель пригодна для восстановления промежуточных значений и экстраполяции вперёд.</figcaption>
+        </figure>
       `
     }
   ],

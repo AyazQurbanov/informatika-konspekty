@@ -48,6 +48,45 @@ window.registerTopic({
             <p style="margin: 0; color: var(--text-muted); font-size: 14px;"><strong>Утилита в Windows:</strong> <strong class="hl recall">Disk Defragmenter</strong>.</p>
           </div>
         </div>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 165" role="img" aria-label="Кластеры диска до и после дефрагментации">
+            <text x="16" y="22" font-size="13.5" class="svg-title">Как работает дефрагментация кластеров диска</text>
+            <!-- Before -->
+            <text x="16" y="48" font-size="12" class="svg-muted">До дефрагментации (файлы разбросаны — чтение медленнее):</text>
+            <g font-size="12" text-anchor="middle" class="svg-mono">
+              <rect x="16" y="56" width="44" height="28" rx="5" class="svg-box-info"/><text x="38" y="75" fill="var(--semantic-info)">A1</text>
+              <rect x="66" y="56" width="44" height="28" rx="5" class="svg-box-warn"/><text x="88" y="75" fill="var(--semantic-warn)">B1</text>
+              <rect x="116" y="56" width="44" height="28" rx="5" class="svg-box-surface"/><text x="138" y="75" class="svg-muted">—</text>
+              <rect x="166" y="56" width="44" height="28" rx="5" class="svg-box-pos"/><text x="188" y="75" fill="var(--semantic-pos)">C1</text>
+              <rect x="216" y="56" width="44" height="28" rx="5" class="svg-box-info"/><text x="238" y="75" fill="var(--semantic-info)">A2</text>
+              <rect x="266" y="56" width="44" height="28" rx="5" class="svg-box-surface"/><text x="288" y="75" class="svg-muted">—</text>
+              <rect x="316" y="56" width="44" height="28" rx="5" class="svg-box-warn"/><text x="338" y="75" fill="var(--semantic-warn)">B2</text>
+              <rect x="366" y="56" width="44" height="28" rx="5" class="svg-box-info"/><text x="388" y="75" fill="var(--semantic-info)">A3</text>
+              <rect x="416" y="56" width="44" height="28" rx="5" class="svg-box-pos"/><text x="438" y="75" fill="var(--semantic-pos)">C2</text>
+              <rect x="466" y="56" width="44" height="28" rx="5" class="svg-box-warn"/><text x="488" y="75" fill="var(--semantic-warn)">B3</text>
+              <rect x="516" y="56" width="44" height="28" rx="5" class="svg-box-surface"/><text x="538" y="75" class="svg-muted">—</text>
+              <rect x="566" y="56" width="44" height="28" rx="5" class="svg-box-pos"/><text x="588" y="75" fill="var(--semantic-pos)">C3</text>
+            </g>
+            <!-- After -->
+            <text x="16" y="114" font-size="12" class="svg-muted">После Disk Defragmenter (части каждого файла записаны подряд):</text>
+            <g font-size="12" text-anchor="middle" class="svg-mono">
+              <rect x="16" y="122" width="44" height="28" rx="5" class="svg-box-info"/><text x="38" y="141" fill="var(--semantic-info)">A1</text>
+              <rect x="66" y="122" width="44" height="28" rx="5" class="svg-box-info"/><text x="88" y="141" fill="var(--semantic-info)">A2</text>
+              <rect x="116" y="122" width="44" height="28" rx="5" class="svg-box-info"/><text x="138" y="141" fill="var(--semantic-info)">A3</text>
+              <rect x="166" y="122" width="44" height="28" rx="5" class="svg-box-warn"/><text x="188" y="141" fill="var(--semantic-warn)">B1</text>
+              <rect x="216" y="122" width="44" height="28" rx="5" class="svg-box-warn"/><text x="238" y="141" fill="var(--semantic-warn)">B2</text>
+              <rect x="266" y="122" width="44" height="28" rx="5" class="svg-box-warn"/><text x="288" y="141" fill="var(--semantic-warn)">B3</text>
+              <rect x="316" y="122" width="44" height="28" rx="5" class="svg-box-pos"/><text x="338" y="141" fill="var(--semantic-pos)">C1</text>
+              <rect x="366" y="122" width="44" height="28" rx="5" class="svg-box-pos"/><text x="388" y="141" fill="var(--semantic-pos)">C2</text>
+              <rect x="416" y="122" width="44" height="28" rx="5" class="svg-box-pos"/><text x="438" y="141" fill="var(--semantic-pos)">C3</text>
+              <rect x="466" y="122" width="44" height="28" rx="5" class="svg-box-surface"/><text x="488" y="141" class="svg-muted">—</text>
+              <rect x="516" y="122" width="44" height="28" rx="5" class="svg-box-surface"/><text x="538" y="141" class="svg-muted">—</text>
+              <rect x="566" y="122" width="44" height="28" rx="5" class="svg-box-surface"/><text x="588" y="141" class="svg-muted">—</text>
+            </g>
+          </svg>
+          <figcaption>После дефрагментации фрагменты файлов A, B и C собраны в непрерывные области, а свободное место объединено.</figcaption>
+        </figure>
       `
     },
     {

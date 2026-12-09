@@ -96,6 +96,46 @@ window.registerTopic({
         <div class="path-box" aria-label="Пример полного имени файла">
           C:\Энциклопедия\Наука\Информатика\LOGO.pdf
         </div>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 205" role="img" aria-label="Разбор полного имени файла и дерева каталогов">
+            <text x="16" y="22" font-size="13.5" class="svg-title">Анатомия полного имени файла и дерево папок</text>
+            <!-- Path chips -->
+            <g class="svg-node">
+              <rect x="16" y="38" width="60" height="32" rx="6" class="svg-box-accent"/>
+              <text x="46" y="59" text-anchor="middle" font-size="13" class="svg-mono" fill="var(--text-heading)">C:\</text>
+              <text x="46" y="88" text-anchor="middle" font-size="11" class="svg-muted">Диск</text>
+            </g>
+            <g class="svg-node">
+              <rect x="86" y="38" width="326" height="32" rx="6" class="svg-box-info"/>
+              <text x="249" y="59" text-anchor="middle" font-size="13" class="svg-mono" fill="var(--semantic-info)">Энциклопедия\Наука\Информатика\</text>
+              <text x="249" y="88" text-anchor="middle" font-size="11" class="svg-muted">Цепочка вложенных папок (путь)</text>
+            </g>
+            <g class="svg-node">
+              <rect x="422" y="38" width="96" height="32" rx="6" class="svg-box-pos"/>
+              <text x="470" y="59" text-anchor="middle" font-size="13" class="svg-mono" fill="var(--semantic-pos)">LOGO</text>
+              <text x="470" y="88" text-anchor="middle" font-size="11" class="svg-muted">Имя файла</text>
+            </g>
+            <g class="svg-node">
+              <rect x="526" y="38" width="94" height="32" rx="6" class="svg-box-warn"/>
+              <text x="573" y="59" text-anchor="middle" font-size="13" class="svg-mono" fill="var(--semantic-warn)">.pdf</text>
+              <text x="573" y="88" text-anchor="middle" font-size="11" class="svg-muted">Расширение</text>
+            </g>
+            <!-- Mini tree below -->
+            <line x1="88" y1="120" x2="210" y2="120" stroke="var(--border-strong)" stroke-width="1.8"/>
+            <line x1="210" y1="120" x2="344" y2="120" stroke="var(--border-strong)" stroke-width="1.8"/>
+            <line x1="344" y1="120" x2="494" y2="120" stroke="var(--border-strong)" stroke-width="1.8"/>
+            <line x1="210" y1="120" x2="210" y2="170" stroke="var(--border-default)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="210" y1="170" x2="250" y2="170" stroke="var(--border-default)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <rect x="24" y="106" width="66" height="28" rx="6" class="svg-box-accent"/><text x="57" y="124" text-anchor="middle" font-size="11.5" class="svg-mono" fill="var(--text-heading)">Корень C:</text>
+            <rect x="132" y="106" width="110" height="28" rx="6" class="svg-box-info"/><text x="187" y="124" text-anchor="middle" font-size="11" fill="var(--semantic-info)">Энциклопедия</text>
+            <rect x="272" y="106" width="90" height="28" rx="6" class="svg-box-info"/><text x="317" y="124" text-anchor="middle" font-size="11" fill="var(--semantic-info)">Наука</text>
+            <rect x="390" y="106" width="106" height="28" rx="6" class="svg-box-info"/><text x="443" y="124" text-anchor="middle" font-size="11" fill="var(--semantic-info)">Информатика</text>
+            <rect x="522" y="106" width="98" height="28" rx="6" class="svg-box-pos"/><text x="571" y="124" text-anchor="middle" font-size="11.5" class="svg-mono" fill="var(--semantic-pos)">LOGO.pdf</text>
+            <rect x="252" y="156" width="112" height="26" rx="6" class="svg-box"/><text x="308" y="173" text-anchor="middle" font-size="10.5" class="svg-muted">Другая папка…</text>
+          </svg>
+          <figcaption>Полное имя файла однозначно задаёт единственный путь от корня диска (C:\) до конкретного файла.</figcaption>
+        </figure>
       `
     },
     {

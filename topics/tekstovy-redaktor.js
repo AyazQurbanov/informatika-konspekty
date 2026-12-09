@@ -101,6 +101,61 @@ window.registerTopic({
           </tbody>
         </table>
         <p><strong>Междустрочный интервал</strong> (<code>1.0, 1.5, 2.0, 2.5, 3.0</code> и др.) изменяется кнопкой <code>Line Spacing</code> на панели форматирования.</p>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 165" role="img" aria-label="Четыре вида выравнивания абзаца в текстовом редакторе">
+            <text x="16" y="22" font-size="13.5" class="svg-title">Четыре способа выравнивания абзаца</text>
+            <!-- Left -->
+            <g class="svg-node">
+              <rect x="16" y="36" width="142" height="114" rx="9" class="svg-box-surface"/>
+              <text x="87" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-heading)">По левому краю</text>
+              <text x="87" y="72" text-anchor="middle" font-size="10.5" class="svg-mono" fill="var(--accent)">Ctrl + L</text>
+              <g fill="var(--border-strong)">
+                <rect x="30" y="86" width="108" height="6" rx="3"/>
+                <rect x="30" y="99" width="84" height="6" rx="3"/>
+                <rect x="30" y="112" width="114" height="6" rx="3"/>
+                <rect x="30" y="125" width="66" height="6" rx="3"/>
+              </g>
+            </g>
+            <!-- Center -->
+            <g class="svg-node">
+              <rect x="172" y="36" width="142" height="114" rx="9" class="svg-box-surface"/>
+              <text x="243" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-heading)">По центру</text>
+              <text x="243" y="72" text-anchor="middle" font-size="10.5" class="svg-mono" fill="var(--accent)">Ctrl + E</text>
+              <g fill="var(--border-strong)">
+                <rect x="190" y="86" width="106" height="6" rx="3"/>
+                <rect x="204" y="99" width="78" height="6" rx="3"/>
+                <rect x="186" y="112" width="114" height="6" rx="3"/>
+                <rect x="213" y="125" width="60" height="6" rx="3"/>
+              </g>
+            </g>
+            <!-- Right -->
+            <g class="svg-node">
+              <rect x="328" y="36" width="142" height="114" rx="9" class="svg-box-surface"/>
+              <text x="399" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-heading)">По правому краю</text>
+              <text x="399" y="72" text-anchor="middle" font-size="10.5" class="svg-mono" fill="var(--accent)">Ctrl + R</text>
+              <g fill="var(--border-strong)">
+                <rect x="352" y="86" width="104" height="6" rx="3"/>
+                <rect x="376" y="99" width="80" height="6" rx="3"/>
+                <rect x="342" y="112" width="114" height="6" rx="3"/>
+                <rect x="392" y="125" width="64" height="6" rx="3"/>
+              </g>
+            </g>
+            <!-- Justify -->
+            <g class="svg-node">
+              <rect x="484" y="36" width="142" height="114" rx="9" class="svg-box-accent"/>
+              <text x="555" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-heading)">По ширине</text>
+              <text x="555" y="72" text-anchor="middle" font-size="10.5" class="svg-mono" fill="var(--accent)">Ctrl + J</text>
+              <g fill="var(--accent)">
+                <rect x="498" y="86" width="114" height="6" rx="3"/>
+                <rect x="498" y="99" width="114" height="6" rx="3"/>
+                <rect x="498" y="112" width="114" height="6" rx="3"/>
+                <rect x="498" y="125" width="72" height="6" rx="3"/>
+              </g>
+            </g>
+          </svg>
+          <figcaption>Для основного текста документов чаще всего используют выравнивание по ширине (Ctrl + J), для заголовков — по центру (Ctrl + E).</figcaption>
+        </figure>
       `
     },
     {

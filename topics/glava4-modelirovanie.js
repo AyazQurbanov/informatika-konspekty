@@ -145,6 +145,61 @@ window.registerTopic({
         <div class="callout callout-info">
           <strong class="label">Примеры:</strong> генеалогическое (родословное) дерево, олимпийская сетка турнира (¼ финала → ½ финала → Финал → Чемпион), дерево перебора вариантов (напр., из цифр 1, 4, 8 без повторения получается <code>3 × 2 × 1 = 6</code> трёхзначных чисел).
         </div>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 230" role="img" aria-label="Сравнение взвешенного графа с циклом и иерархического дерева без циклов">
+            <!-- Left: Weighted Graph -->
+            <rect x="8" y="8" width="304" height="214" rx="10" class="svg-box-surface"/>
+            <text x="160" y="30" text-anchor="middle" font-size="13.5" class="svg-title">Взвешенный граф (есть цикл)</text>
+            <!-- Edges -->
+            <g stroke="var(--border-strong)" stroke-width="2">
+              <line x1="76" y1="86" x2="210" y2="76"/>
+              <line x1="76" y1="86" x2="112" y2="176"/>
+              <line x1="210" y1="76" x2="226" y2="172"/>
+              <line x1="112" y1="176" x2="226" y2="172"/>
+              <line x1="76" y1="86" x2="226" y2="172" stroke="var(--accent)" stroke-dasharray="5 3"/>
+            </g>
+            <!-- Loop on A -->
+            <path d="M58 76 C32 48, 86 42, 74 68" fill="none" stroke="var(--accent-secondary)" stroke-width="1.8"/>
+            <text x="38" y="56" font-size="10.5" fill="var(--accent-secondary)">петля</text>
+            <!-- Weights -->
+            <g font-size="11.5" class="svg-mono" fill="var(--accent)">
+              <text x="142" y="72">5</text>
+              <text x="78" y="138">3</text>
+              <text x="224" y="128">4</text>
+              <text x="166" y="192">2</text>
+              <text x="158" y="126">7</text>
+            </g>
+            <!-- Vertices -->
+            <g class="svg-node"><circle cx="76" cy="86" r="16" class="svg-box-accent"/><text x="76" y="91" text-anchor="middle" font-size="13" class="svg-mono" fill="var(--text-heading)">A</text></g>
+            <g class="svg-node"><circle cx="210" cy="76" r="16" class="svg-box-info"/><text x="210" y="81" text-anchor="middle" font-size="13" class="svg-mono" fill="var(--semantic-info)">B</text></g>
+            <g class="svg-node"><circle cx="112" cy="176" r="16" class="svg-box-info"/><text x="112" y="181" text-anchor="middle" font-size="13" class="svg-mono" fill="var(--semantic-info)">C</text></g>
+            <g class="svg-node"><circle cx="226" cy="172" r="16" class="svg-box-info"/><text x="226" y="177" text-anchor="middle" font-size="13" class="svg-mono" fill="var(--semantic-info)">D</text></g>
+            <!-- Isolated vertex -->
+            <g class="svg-node"><circle cx="278" cy="116" r="13" class="svg-box-warn"/><text x="278" y="120" text-anchor="middle" font-size="12" class="svg-mono" fill="var(--semantic-warn)">E</text></g>
+            <text x="276" y="144" text-anchor="middle" font-size="10" class="svg-muted">изолир.</text>
+
+            <!-- Right: Tree -->
+            <rect x="328" y="8" width="304" height="214" rx="10" class="svg-box-surface"/>
+            <text x="480" y="30" text-anchor="middle" font-size="13.5" class="svg-title">Дерево (без циклов и петель)</text>
+            <g stroke="var(--border-strong)" stroke-width="2">
+              <line x1="480" y1="68" x2="404" y2="122"/>
+              <line x1="480" y1="68" x2="556" y2="122"/>
+              <line x1="404" y1="122" x2="366" y2="178"/>
+              <line x1="404" y1="122" x2="442" y2="178"/>
+              <line x1="556" y1="122" x2="518" y2="178"/>
+              <line x1="556" y1="122" x2="594" y2="178"/>
+            </g>
+            <g class="svg-node"><rect x="436" y="50" width="88" height="28" rx="14" class="svg-box-accent"/><text x="480" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-heading)">Корень</text></g>
+            <g class="svg-node"><rect x="366" y="108" width="76" height="26" rx="8" class="svg-box-info"/><text x="404" y="125" text-anchor="middle" font-size="11.5" fill="var(--semantic-info)">Узел 1</text></g>
+            <g class="svg-node"><rect x="518" y="108" width="76" height="26" rx="8" class="svg-box-info"/><text x="556" y="125" text-anchor="middle" font-size="11.5" fill="var(--semantic-info)">Узел 2</text></g>
+            <g class="svg-node"><circle cx="366" cy="184" r="16" class="svg-box-pos"/><text x="366" y="188" text-anchor="middle" font-size="10.5" fill="var(--semantic-pos)">Лист</text></g>
+            <g class="svg-node"><circle cx="442" cy="184" r="16" class="svg-box-pos"/><text x="442" y="188" text-anchor="middle" font-size="10.5" fill="var(--semantic-pos)">Лист</text></g>
+            <g class="svg-node"><circle cx="518" cy="184" r="16" class="svg-box-pos"/><text x="518" y="188" text-anchor="middle" font-size="10.5" fill="var(--semantic-pos)">Лист</text></g>
+            <g class="svg-node"><circle cx="594" cy="184" r="16" class="svg-box-pos"/><text x="594" y="188" text-anchor="middle" font-size="10.5" fill="var(--semantic-pos)">Лист</text></g>
+          </svg>
+          <figcaption>В графе допускаются циклы, петли и изолированные вершины; в дереве от корня до каждого листа ведёт ровно один путь.</figcaption>
+        </figure>
       `
     },
     {

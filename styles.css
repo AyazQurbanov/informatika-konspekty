@@ -1214,6 +1214,107 @@ tbody tr:hover td {
 .tag-b { background: var(--semantic-pos-bg); color: var(--semantic-pos); border: 1px solid var(--semantic-pos-border); }
 .tag-warn { background: var(--semantic-danger-bg); color: var(--semantic-danger); border: 1px solid var(--semantic-danger-border); }
 
+/* Educational SVG Diagrams (Theme-Adaptive) */
+.diagram-figure {
+  margin: var(--space-5) 0;
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.diagram-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-sans);
+}
+
+.diagram-figure figcaption {
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.45;
+}
+
+.svg-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  fill: var(--text-heading);
+}
+
+.svg-text {
+  fill: var(--text-body);
+}
+
+.svg-muted {
+  fill: var(--text-muted);
+}
+
+.svg-mono {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.svg-box {
+  fill: var(--bg-subtle);
+  stroke: var(--border-default);
+  stroke-width: 1.4;
+}
+
+.svg-box-surface {
+  fill: var(--bg-surface);
+  stroke: var(--border-default);
+  stroke-width: 1.4;
+}
+
+.svg-box-accent {
+  fill: var(--bg-active);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+
+.svg-box-info {
+  fill: var(--semantic-info-bg);
+  stroke: var(--semantic-info-border);
+  stroke-width: 1.5;
+}
+
+.svg-box-pos {
+  fill: var(--semantic-pos-bg);
+  stroke: var(--semantic-pos-border);
+  stroke-width: 1.5;
+}
+
+.svg-box-warn {
+  fill: var(--semantic-warn-bg);
+  stroke: var(--semantic-warn-border);
+  stroke-width: 1.5;
+}
+
+.svg-box-alt {
+  fill: var(--semantic-alt-bg);
+  stroke: var(--semantic-alt-border);
+  stroke-width: 1.5;
+}
+
+.svg-node {
+  transition: opacity var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out);
+}
+
+.svg-node:hover {
+  filter: brightness(0.97);
+}
+
+[data-theme="dark"] .svg-node:hover {
+  filter: brightness(1.12);
+}
+
 /* Recall Mode */
 .recall-banner {
   display: none;

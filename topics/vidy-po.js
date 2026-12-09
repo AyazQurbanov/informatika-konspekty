@@ -72,6 +72,29 @@ window.registerTopic({
           <strong class="label">Запомни положение уровней:</strong> ближе всего к «железу» находятся <strong class="recall">системные программы</strong>, а ближе всего к человеку — <strong class="recall">прикладные программы</strong>.
         </div>
 
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 210" role="img" aria-label="Слои архитектуры от аппаратного обеспечения до пользователя">
+            <text x="320" y="22" text-anchor="middle" font-size="13.5" class="svg-title">Слои взаимодействия: от «железа» к пользователю</text>
+            <g class="svg-node">
+              <rect x="24" y="34" width="592" height="164" rx="14" class="svg-box-pos"/>
+              <text x="320" y="55" text-anchor="middle" font-size="12" font-weight="700" fill="var(--semantic-pos)">Пользователь → Прикладное ПО (Word, Excel, браузеры, игры)</text>
+            </g>
+            <g class="svg-node">
+              <rect x="64" y="66" width="512" height="118" rx="12" class="svg-box-alt"/>
+              <text x="320" y="87" text-anchor="middle" font-size="12" font-weight="700" fill="var(--semantic-alt)">Инструментарии программирования (Python, C++, Pascal, ALPLogo)</text>
+            </g>
+            <g class="svg-node">
+              <rect x="112" y="98" width="416" height="74" rx="10" class="svg-box-info"/>
+              <text x="320" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="var(--semantic-info)">Системное ПО (ОС Windows/Linux, драйверы, утилиты)</text>
+            </g>
+            <g class="svg-node">
+              <rect x="176" y="130" width="288" height="32" rx="8" class="svg-box-accent"/>
+              <text x="320" y="151" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text-heading)">Аппаратное обеспечение (Hardware)</text>
+            </g>
+          </svg>
+          <figcaption>Каждый внешний слой опирается на внутренний: прикладные программы работают с «железом» через системное ПО и драйверы.</figcaption>
+        </figure>
+
         <div class="callout callout-warn">
           <strong class="label">Правовой статус ПО:</strong> создание программ требует больших затрат труда и времени, поэтому использование платного ПО без оплаты <strong>незаконно</strong>. При этом растёт количество свободно распространяемых программ (<em class="recall">OpenOffice Writer, OpenOffice Impress, ALPLogo</em>), которые активно применяются в школах.
         </div>

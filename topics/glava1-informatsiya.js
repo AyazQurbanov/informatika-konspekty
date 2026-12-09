@@ -58,6 +58,38 @@ window.registerTopic({
             <tr><td><strong>Тактильная</strong></td><td>Кожа</td><td>Прикосновения, жёсткость, мягкость, температура</td></tr>
           </tbody>
         </table>
+
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 200" role="img" aria-label="Доля информации по органам чувств">
+            <text x="16" y="24" font-size="14" class="svg-title">Восприятие информации человеком</text>
+            <g class="svg-node">
+              <text x="16" y="58" font-size="13" class="svg-text">Зрительная (глаза)</text>
+              <rect x="190" y="42" width="380" height="22" rx="6" class="svg-box-accent"/>
+              <text x="580" y="58" font-size="13" class="svg-mono" fill="var(--accent)">80–90%</text>
+            </g>
+            <g class="svg-node">
+              <text x="16" y="92" font-size="13" class="svg-text">Звуковая (уши)</text>
+              <rect x="190" y="76" width="68" height="20" rx="5" class="svg-box-info"/>
+              <text x="268" y="91" font-size="12" class="svg-muted">~9% (речь, музыка, сигналы)</text>
+            </g>
+            <g class="svg-node">
+              <text x="16" y="124" font-size="13" class="svg-text">Обонятельная (нос)</text>
+              <rect x="190" y="109" width="28" height="18" rx="4" class="svg-box-pos"/>
+              <text x="228" y="123" font-size="12" class="svg-muted">запахи</text>
+            </g>
+            <g class="svg-node">
+              <text x="16" y="154" font-size="13" class="svg-text">Тактильная (кожа)</text>
+              <rect x="190" y="139" width="24" height="18" rx="4" class="svg-box-warn"/>
+              <text x="224" y="153" font-size="12" class="svg-muted">прикосновения, температура</text>
+            </g>
+            <g class="svg-node">
+              <text x="16" y="184" font-size="13" class="svg-text">Вкусовая (язык)</text>
+              <rect x="190" y="169" width="18" height="18" rx="4" class="svg-box-alt"/>
+              <text x="218" y="183" font-size="12" class="svg-muted">вкусовые ощущения</text>
+            </g>
+          </svg>
+          <figcaption>Подавляющую часть информации (80–90%) человек получает через зрение — именно поэтому схемы и графики запоминаются быстрее сплошного текста.</figcaption>
+        </figure>
       `
     },
     {

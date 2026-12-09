@@ -246,6 +246,65 @@ window.registerTopic({
         </div>
 
         <h3>Таблица степеней 2, 8 и 16</h3>
+        <figure class="diagram-figure">
+          <svg viewBox="0 0 640 220" role="img" aria-label="Схема быстрого перевода двоичного числа через триады и тетрады">
+            <text x="16" y="24" font-size="14" class="svg-title">Быстрый перевод: группировка битов справа налево</text>
+
+            <!-- Row 1: Triads 2 -> 8 -->
+            <text x="16" y="54" font-size="12" class="svg-muted">2 → 8 (триады по 3 бита, слева дописываем нули):</text>
+            <g class="svg-node">
+              <rect x="16" y="64" width="96" height="30" rx="6" class="svg-box-info"/>
+              <text x="64" y="84" text-anchor="middle" font-size="14" class="svg-mono" fill="var(--semantic-info)">001</text>
+              <text x="64" y="114" text-anchor="middle" font-size="15" class="svg-mono" fill="var(--text-heading)">1</text>
+            </g>
+            <g class="svg-node">
+              <rect x="122" y="64" width="96" height="30" rx="6" class="svg-box-pos"/>
+              <text x="170" y="84" text-anchor="middle" font-size="14" class="svg-mono" fill="var(--semantic-pos)">100</text>
+              <text x="170" y="114" text-anchor="middle" font-size="15" class="svg-mono" fill="var(--text-heading)">4</text>
+            </g>
+            <g class="svg-node">
+              <rect x="228" y="64" width="96" height="30" rx="6" class="svg-box-info"/>
+              <text x="276" y="84" text-anchor="middle" font-size="14" class="svg-mono" fill="var(--semantic-info)">010</text>
+              <text x="276" y="114" text-anchor="middle" font-size="15" class="svg-mono" fill="var(--text-heading)">2</text>
+            </g>
+            <g class="svg-node">
+              <rect x="334" y="64" width="96" height="30" rx="6" class="svg-box-pos"/>
+              <text x="382" y="84" text-anchor="middle" font-size="14" class="svg-mono" fill="var(--semantic-pos)">101</text>
+              <text x="382" y="114" text-anchor="middle" font-size="15" class="svg-mono" fill="var(--text-heading)">5</text>
+            </g>
+            <g class="svg-node">
+              <rect x="440" y="64" width="96" height="30" rx="6" class="svg-box-info"/>
+              <text x="488" y="84" text-anchor="middle" font-size="14" class="svg-mono" fill="var(--semantic-info)">111</text>
+              <text x="488" y="114" text-anchor="middle" font-size="15" class="svg-mono" fill="var(--text-heading)">7</text>
+            </g>
+            <text x="554" y="114" font-size="14" class="svg-mono" fill="var(--accent)">= 14257₈</text>
+
+            <!-- Row 2: Tetrads 2 -> 16 -->
+            <text x="16" y="148" font-size="12" class="svg-muted">2 → 16 (тетрады по 4 бита — ровно полбайта):</text>
+            <g class="svg-node">
+              <rect x="16" y="158" width="122" height="30" rx="6" class="svg-box-alt"/>
+              <text x="77" y="178" text-anchor="middle" font-size="14" class="svg-mono" fill="var(--semantic-alt)">1110</text>
+              <text x="77" y="208" text-anchor="middle" font-size="15" class="svg-mono" fill="var(--text-heading)">E (14)</text>
+            </g>
+            <g class="svg-node">
+              <rect x="148" y="158" width="122" height="30" rx="6" class="svg-box-warn"/>
+              <text x="209" y="178" text-anchor="middle" font-size="14" class="svg-mono" fill="var(--semantic-warn)">0010</text>
+              <text x="209" y="208" text-anchor="middle" font-size="15" class="svg-mono" fill="var(--text-heading)">2</text>
+            </g>
+            <g class="svg-node">
+              <rect x="280" y="158" width="122" height="30" rx="6" class="svg-box-alt"/>
+              <text x="341" y="178" text-anchor="middle" font-size="14" class="svg-mono" fill="var(--semantic-alt)">0111</text>
+              <text x="341" y="208" text-anchor="middle" font-size="15" class="svg-mono" fill="var(--text-heading)">7</text>
+            </g>
+            <g class="svg-node">
+              <rect x="412" y="158" width="122" height="30" rx="6" class="svg-box-warn"/>
+              <text x="473" y="178" text-anchor="middle" font-size="14" class="svg-mono" fill="var(--semantic-warn)">0101</text>
+              <text x="473" y="208" text-anchor="middle" font-size="15" class="svg-mono" fill="var(--text-heading)">5</text>
+            </g>
+            <text x="550" y="208" font-size="14" class="svg-mono" fill="var(--accent)">= E275₁₆</text>
+          </svg>
+          <figcaption>Разбиение всегда ведётся справа налево: 3 бита дают одну восьмеричную цифру (8 = 2³), а 4 бита — одну шестнадцатеричную (16 = 2⁴).</figcaption>
+        </figure>
         <table>
           <thead>
             <tr><th>Степень</th><th>2<sup>n</sup></th><th>8<sup>n</sup></th><th>16<sup>n</sup></th></tr>
