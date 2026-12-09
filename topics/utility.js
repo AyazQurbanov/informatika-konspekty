@@ -1,7 +1,7 @@
 window.registerTopic({
   id: 'utility',
-  order: 50,
-  category: 'Software',
+  order: 61,
+  category: 'Раздел 6. Software',
   title: 'Служебные программы (утилиты)',
   summary: 'Устройство жёсткого диска (дорожки, сектор 512 байт, кластер 4 КБ), битые сектора и ScanDisk, фрагментация и Disk Defragmenter, Disk Cleanup и Task Manager.',
   tags: ['утилиты', 'служебные программы', 'сектор', 'кластер', 'bad sectors', 'scandisk', 'фрагментация', 'дефрагментация', 'disk defragmenter', 'disk cleanup', 'task manager', 'диспетчер задач'],

@@ -1,7 +1,7 @@
 window.registerTopic({
   id: 'osnovy-windows',
-  order: 10,
-  category: 'Windows',
+  order: 70,
+  category: 'Раздел 7. Windows',
   title: 'Основы работы в ОС Windows',
   summary: 'Рабочий стол, мышь и меню, файлы и папки (255 символов, расширения), дерево и путь к файлу, окна, поиск и ярлыки, 8 категорий Control Panel, звук (АЦП/ЦАП), энергосбережение, учётные записи и TeamViewer.',
   tags: ['windows', 'рабочий стол', 'мышь', 'меню', 'файлы', 'папки', 'расширения', 'путь к файлу', 'дерево', 'окна', 'screen saver', 'ярлык', 'control panel', 'панель управления', 'звук', 'ацп', 'цап', 'sleep', 'hibernate', 'учётные записи', 'teamviewer'],

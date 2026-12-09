@@ -1,7 +1,7 @@
 window.registerTopic({
   id: 'yazyki-programmirovaniya',
-  order: 60,
-  category: 'Software',
+  order: 62,
+  category: 'Раздел 6. Software',
   title: 'Классификация языков программирования',
   summary: 'Более 4000 языков, языки специального и общего назначения, а также группировка языков по 6 областям применения (от крупных систем и науки до ИИ и сценариев).',
   tags: ['языки программирования', 'fortran', 'cobol', 'prolog', 'lisp', 'java', 'python', 'pascal', 'c++', 'basic', 'visual basic', 'maple', 'perl', 'javascript', 'искусственный интеллект'],
