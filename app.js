@@ -332,7 +332,7 @@ window.registerTopic = function (topic) {
     document.getElementById('app').innerHTML = `
       <section class="home-header">
         <h1>Справочник по информатике</h1>
-        <p class="home-lead">Конспекты, схемы, таблицы, горячие клавиши и самопроверка по архитектуре ПК, Windows, текстовым редакторам, ПО и языкам программирования. Нажми <code>/</code> для быстрого поиска.</p>
+        <p class="home-lead">Конспекты, схемы, таблицы, формулы, горячие клавиши и самопроверка: от теории ГЭЦ (информация, системы счисления, кодирование, моделирование) до Windows, архитектуры ПК, Word, ПО и языков программирования. Нажми <code>/</code> для быстрого поиска.</p>
         <div class="home-cta-row">
           ${nextTopic ? `<a class="btn btn-primary" href="#${encodeURIComponent(nextTopic.id)}">${escapeHtml(ctaLabel)}</a>` : ''}
         </div>
