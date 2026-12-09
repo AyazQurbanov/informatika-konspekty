@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Учебный справочник по информатике: архитектура ПК, память, устройства ввода-вывода, ОС Windows, текстовые редакторы, виды ПО, утилиты и языки программирования.">
+  <meta name="theme-color" content="#f6faf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1619" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Информатика">
+  <title>Справочник по информатике — Конспекты</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f766e'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23ffffff'%3E01%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var t = localStorage.getItem('infa-site-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Перейти к тексту конспекта</a>
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Разделы и темы курса">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <a href="#home" class="brand" aria-label="Справочник по информатике — на главную">
+            <span class="brand-mark" aria-hidden="true">01</span>
+            <span>
+              <span class="brand-title">Информатика</span>
+              <span class="brand-sub">Справочник конспектов</span>
+            </span>
+          </a>
+          <button type="button" class="sidebar-close" id="closeSidebarBtn" aria-label="Закрыть оглавление">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-search">
+        <div class="search-field">
+          <svg class="icon icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" name="q" class="search-input" placeholder="Поиск по терминам…" aria-label="Поиск по терминам" autocomplete="off">
+          <span class="search-kbd" aria-hidden="true">/</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Оглавление курса"></nav>
+
+      <div class="sidebar-footer">
+        <div class="mobile-font-row">
+          <span>Размер шрифта</span>
+          <div class="font-scale-group" role="group" aria-label="Размер шрифта на телефоне">
+            <button type="button" class="font-scale-btn" data-font-action="dec" aria-label="Уменьшить шрифт">А−</button>
+            <button type="button" class="font-scale-btn" data-font-action="inc" aria-label="Увеличить шрифт">А+</button>
+          </div>
+        </div>
+        <div class="progress-meta">
+          <span>Прогресс по курсу</span>
+          <strong id="progressCount">0 из 0</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-btn" id="menuBtn" aria-label="Открыть оглавление" aria-expanded="false">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <span>Темы</span>
+          </button>
+          <div class="breadcrumb" id="breadcrumb"><strong>Все темы курса</strong></div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-mobile-search" id="mobileSearchBtn" aria-label="Поиск по терминам">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+          <div class="font-scale-group" role="group" aria-label="Размер шрифта">
+            <button type="button" class="font-scale-btn" data-font-action="dec" aria-label="Уменьшить шрифт" title="Уменьшить шрифт">А−</button>
+            <button type="button" class="font-scale-btn" data-font-action="inc" aria-label="Увеличить шрифт" title="Увеличить шрифт">А+</button>
+          </div>
+          <button type="button" class="btn" id="recallBtn" style="display:none;" aria-pressed="false">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            <span>Повторение</span>
+          </button>
+          <button type="button" class="btn" id="themeBtn">Тёмная</button>
+          <button type="button" class="btn btn-print" onclick="window.print()" aria-label="Печать или сохранение в PDF">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Печать</span>
+          </button>
+        </div>
+
+        <div class="read-progress" aria-hidden="true">
+          <div class="read-progress-bar" id="readProgressBar"></div>
+        </div>
+      </header>
+
+      <main class="content-wrap" id="app" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Вернуться к началу страницы">
+    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+    <span>Наверх</span>
+  </button>
+
+  <script src="./app.js"></script>
+
+  <script src="./topics/osnovy-windows.js"></script>
+  <script src="./topics/arkhitektura-pk.js"></script>
+  <script src="./topics/tekstovy-redaktor.js"></script>
+  <script src="./topics/vidy-po.js"></script>
+  <script src="./topics/utility.js"></script>
+  <script src="./topics/yazyki-programmirovaniya.js"></script>
+</body>
+</html>
