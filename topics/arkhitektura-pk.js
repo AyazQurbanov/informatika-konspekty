@@ -1,8 +1,8 @@
 window.registerTopic({
   id: 'arkhitektura-pk',
   order: 20,
-  category: 'Конспекты по информатике',
-  title: '2. Основы информатики и архитектура ПК',
+  category: 'Hardware',
+  title: 'Основы информатики и архитектура ПК',
   summary: 'Hardware / Software / Brainware, концепция Джона фон Неймана, системный блок и CPU, внутренняя и внешняя память, энергозависимость и устройства ввода-вывода.',
   tags: ['информатика', 'hardware', 'software', 'brainware', 'фон нейман', 'cpu', 'алу', 'уу', 'ram', 'rom', 'bios', 'кэш', 'vram', 'hdd', 'ssd', 'cd-rom', 'клавиатура', 'сканер', 'dpi', 'монитор', 'принтер', 'cps', 'ppm'],
   definitionHtml: 'Информатика опирается на три ключевые составляющие: <strong class="recall">Hardware</strong> (аппаратное обеспечение), <strong class="recall">Software</strong> (программное обеспечение) и <strong class="recall">Brainware</strong> (алгоритмы и языки программирования).',

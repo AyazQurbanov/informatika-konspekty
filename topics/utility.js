@@ -1,8 +1,8 @@
 window.registerTopic({
   id: 'utility',
   order: 50,
-  category: 'Конспекты по информатике',
-  title: '5. Служебные программы (утилиты)',
+  category: 'Software',
+  title: 'Служебные программы (утилиты)',
   summary: 'Устройство жёсткого диска (дорожки, сектор 512 байт, кластер 4 КБ), битые сектора и ScanDisk, фрагментация и Disk Defragmenter, Disk Cleanup и Task Manager.',
   tags: ['утилиты', 'служебные программы', 'сектор', 'кластер', 'bad sectors', 'scandisk', 'фрагментация', 'дефрагментация', 'disk defragmenter', 'disk cleanup', 'task manager', 'диспетчер задач'],
   definitionHtml: '<strong>Служебные программы (утилиты)</strong> предназначены для <span class="recall">обслуживания, проверки и настройки компьютера</span>. Особое внимание уделяется жёсткому диску, от состояния которого напрямую зависит быстродействие ПК.',

@@ -1,8 +1,8 @@
 window.registerTopic({
   id: 'yazyki-programmirovaniya',
   order: 60,
-  category: 'Конспекты по информатике',
-  title: '6. Классификация языков программирования',
+  category: 'Software',
+  title: 'Классификация языков программирования',
   summary: 'Более 4000 языков, языки специального и общего назначения, а также группировка языков по 6 областям применения (от крупных систем и науки до ИИ и сценариев).',
   tags: ['языки программирования', 'fortran', 'cobol', 'prolog', 'lisp', 'java', 'python', 'pascal', 'c++', 'basic', 'visual basic', 'maple', 'perl', 'javascript', 'искусственный интеллект'],
   definitionHtml: 'В мире насчитывается <strong>более 4000 языков программирования</strong>. Единого «лучшего» языка нет — выбор зависит от задачи. Все языки делятся на <strong class="recall">языки специального назначения</strong> и <strong class="recall">языки общего назначения</strong>.',
