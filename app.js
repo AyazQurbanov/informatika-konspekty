@@ -9,38 +9,63 @@ window.registerTopic = function (topic) {
   const STORAGE_SCALE = 'infa-site-font-scale';
 
   const ICONS = {
-    book: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
-    check: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
-    sun: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
-    moon: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-    chevLeft: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
-    chevRight: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>',
-    chevDown: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>'
+    book: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="13" y1="9" x2="17" y2="9"/><line x1="13" y1="13" x2="17" y2="13"/></svg>',
+    check: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+    sun: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    moon: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    chevLeft: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>',
+    chevRight: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>',
+    chevDown: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
+    arrowRight: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>'
   };
 
   let activeCategoryFilter = 'ALL';
   let scrollSpyObserver = null;
 
+  function safeStorageGet(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function safeStorageSet(key, val) {
+    try {
+      localStorage.setItem(key, val);
+    } catch {}
+  }
+
   function getDoneSet() {
     try {
-      return new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || '[]'));
+      return new Set(JSON.parse(safeStorageGet(STORAGE_DONE) || '[]'));
     } catch {
       return new Set();
     }
   }
 
   function saveDoneSet(set) {
-    localStorage.setItem(STORAGE_DONE, JSON.stringify([...set]));
+    safeStorageSet(STORAGE_DONE, JSON.stringify([...set]));
   }
 
   function stripHtml(html) {
-    const tmp = document.createElement('div');
-    tmp.innerHTML = html;
-    return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
+    if (typeof DOMParser !== 'undefined') {
+      const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+      return (doc.body && doc.body.textContent ? doc.body.textContent : '').replace(/\s+/g, ' ').trim();
+    }
+    return String(html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   }
 
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function pluralRu(n, one, few, many) {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return one;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+    return many;
   }
 
   function getSortedTopics() {
@@ -55,6 +80,21 @@ window.registerTopic = function (topic) {
       map.get(cat).push(t);
     });
     return map;
+  }
+
+  function syncRecallA11y() {
+    const active = document.body.classList.contains('recall-mode');
+    document.querySelectorAll('.recall').forEach(el => {
+      if (active) {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-expanded', String(el.classList.contains('revealed')));
+      } else {
+        el.removeAttribute('tabindex');
+        el.removeAttribute('role');
+        el.removeAttribute('aria-expanded');
+      }
+    });
   }
 
   function initTheme() {
@@ -76,14 +116,14 @@ window.registerTopic = function (topic) {
     btn.addEventListener('click', () => {
       const next = isDark() ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
-      localStorage.setItem(STORAGE_THEME, next);
+      safeStorageSet(STORAGE_THEME, next);
       sync();
     });
   }
 
   function initFontScale() {
     const steps = [0.92, 1, 1.1, 1.2];
-    let saved = parseFloat(localStorage.getItem(STORAGE_SCALE) || '1');
+    let saved = parseFloat(safeStorageGet(STORAGE_SCALE) || '1');
     let idx = steps.indexOf(saved);
     if (idx === -1) idx = 1;
 
@@ -92,7 +132,7 @@ window.registerTopic = function (topic) {
 
     function apply() {
       document.documentElement.style.setProperty('--read-scale', String(steps[idx]));
-      localStorage.setItem(STORAGE_SCALE, String(steps[idx]));
+      safeStorageSet(STORAGE_SCALE, String(steps[idx]));
       decBtns.forEach(b => { b.disabled = idx === 0; });
       incBtns.forEach(b => { b.disabled = idx === steps.length - 1; });
     }
@@ -109,12 +149,30 @@ window.registerTopic = function (topic) {
       btn.classList.toggle('btn-active', active);
       btn.setAttribute('aria-pressed', String(active));
       document.querySelectorAll('.recall.revealed').forEach(el => el.classList.remove('revealed'));
+      const revealAllBtn = document.getElementById('revealAllBtn');
+      if (revealAllBtn) revealAllBtn.textContent = 'Показать всё';
+      syncRecallA11y();
     });
+
+    function toggleFragment(target) {
+      const revealed = target.classList.toggle('revealed');
+      target.setAttribute('aria-expanded', String(revealed));
+    }
 
     document.addEventListener('click', (e) => {
       if (!document.body.classList.contains('recall-mode')) return;
       const target = e.target.closest('.recall');
-      if (target) target.classList.toggle('revealed');
+      if (target) toggleFragment(target);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.body.classList.contains('recall-mode')) return;
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const target = e.target.closest('.recall');
+      if (target) {
+        e.preventDefault();
+        toggleFragment(target);
+      }
     });
   }
 
@@ -149,6 +207,14 @@ window.registerTopic = function (topic) {
       mobileSearchBtn.addEventListener('click', () => {
         open();
         setTimeout(() => { searchInput.focus(); }, 60);
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && sidebar.classList.contains('open') && searchInput.value.trim()) {
+          close();
+        }
       });
     }
 
@@ -272,18 +338,21 @@ window.registerTopic = function (topic) {
     const doneCount = topics.filter(t => done.has(t.id)).length;
     const totalQuiz = topics.reduce((sum, t) => sum + (t.quiz ? t.quiz.length : 0), 0);
     const nextTopic = topics.find(t => !done.has(t.id)) || topics[0];
+    const topicIndexMap = new Map(topics.map((t, i) => [t.id, String(i + 1).padStart(2, '0')]));
 
     const ctaLabel = doneCount === 0
-      ? `Начать с темы «${nextTopic.title}»`
+      ? `Начать: «${nextTopic.title}»`
       : doneCount === topics.length
         ? 'Повторить курс с начала'
         : `Продолжить: «${nextTopic.title}»`;
 
     document.title = 'Справочник по информатике — Конспекты';
     document.getElementById('breadcrumb').innerHTML = `<strong>Все темы курса</strong>`;
-    document.getElementById('recallBtn').style.display = 'none';
+    const recallBtn = document.getElementById('recallBtn');
+    recallBtn.style.display = 'none';
     document.body.classList.remove('recall-mode');
-    document.getElementById('recallBtn').classList.remove('btn-active');
+    recallBtn.classList.remove('btn-active');
+    recallBtn.setAttribute('aria-pressed', 'false');
 
     const categories = [...grouped.keys()];
     if (activeCategoryFilter !== 'ALL' && !grouped.has(activeCategoryFilter)) {
@@ -292,9 +361,9 @@ window.registerTopic = function (topic) {
 
     const filterHtml = categories.length > 1 ? `
       <div class="filter-strip" role="tablist" aria-label="Фильтр по разделам">
-        <button type="button" role="tab" aria-selected="${activeCategoryFilter === 'ALL'}" class="filter-pill ${activeCategoryFilter === 'ALL' ? 'active' : ''}" data-cat="ALL">Все разделы (${topics.length})</button>
+        <button type="button" role="tab" aria-selected="${activeCategoryFilter === 'ALL'}" class="filter-pill ${activeCategoryFilter === 'ALL' ? 'active' : ''}" data-cat="ALL"><span>Все разделы</span><span class="filter-count">${topics.length}</span></button>
         ${categories.map(cat => `
-          <button type="button" role="tab" aria-selected="${activeCategoryFilter === cat}" class="filter-pill ${activeCategoryFilter === cat ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>
+          <button type="button" role="tab" aria-selected="${activeCategoryFilter === cat}" class="filter-pill ${activeCategoryFilter === cat ? 'active' : ''}" data-cat="${escapeHtml(cat)}"><span>${escapeHtml(cat)}</span><span class="filter-count">${grouped.get(cat).length}</span></button>
         `).join('')}
       </div>
     ` : '';
@@ -306,21 +375,26 @@ window.registerTopic = function (topic) {
         <section class="catalog-section">
           <div class="catalog-section-head">
             <h2>${escapeHtml(cat)}</h2>
-            <span class="catalog-count">${items.length} ${items.length === 1 ? 'тема' : items.length < 5 ? 'темы' : 'тем'}</span>
+            <span class="catalog-count">${items.length} ${pluralRu(items.length, 'тема', 'темы', 'тем')}</span>
           </div>
           <div class="topic-list">
             ${items.map(t => {
               const isDone = done.has(t.id);
+              const idxCode = topicIndexMap.get(t.id) || '00';
               return `
                 <a class="topic-row-card" href="#${encodeURIComponent(t.id)}">
-                  <div class="topic-row-top">
-                    <span class="topic-row-title">${escapeHtml(t.title)}</span>
-                    ${isDone ? `<span class="status-pill-done">${ICONS.check}<span>Изучено</span></span>` : ''}
+                  <span class="topic-row-index" aria-hidden="true">${idxCode}</span>
+                  <div class="topic-row-main">
+                    <div class="topic-row-top">
+                      <span class="topic-row-title">${escapeHtml(t.title)}</span>
+                      ${isDone ? `<span class="status-pill-done">${ICONS.check}<span>Изучено</span></span>` : ''}
+                    </div>
+                    <p class="topic-row-summary">${escapeHtml(t.summary || '')}</p>
                   </div>
-                  <p class="topic-row-summary">${escapeHtml(t.summary || '')}</p>
                   <div class="topic-row-meta">
-                    <span>Разделов: ${(t.sections || []).length}</span>
-                    <span>Вопросов: ${(t.quiz || []).length}</span>
+                    <span class="meta-stat">Разделов: <strong>${(t.sections || []).length}</strong></span>
+                    <span class="meta-stat">Вопросов: <strong>${(t.quiz || []).length}</strong></span>
+                    <span class="topic-row-arrow" aria-hidden="true">${ICONS.arrowRight}</span>
                   </div>
                 </a>`;
             }).join('')}
@@ -329,18 +403,28 @@ window.registerTopic = function (topic) {
       `;
     });
 
+    const pct = topics.length ? Math.round((doneCount / topics.length) * 100) : 0;
+
     document.getElementById('app').innerHTML = `
       <section class="home-header">
         <h1>Справочник по информатике</h1>
-        <p class="home-lead">Конспекты, схемы, таблицы, формулы, горячие клавиши и самопроверка: информация, системы счисления, кодирование, моделирование, Hardware, Software, Windows, Word и Excel. Нажми <code>/</code> для быстрого поиска.</p>
-        <div class="home-cta-row">
-          ${nextTopic ? `<a class="btn btn-primary" href="#${encodeURIComponent(nextTopic.id)}">${escapeHtml(ctaLabel)}</a>` : ''}
-        </div>
-        <div class="home-summary-bar" aria-label="Статистика справочника">
-          <div class="summary-item"><span class="summary-value">${topics.length}</span><span class="summary-label">тем в базе</span></div>
-          <div class="summary-item"><span class="summary-value">${grouped.size}</span><span class="summary-label">разделов курса</span></div>
-          <div class="summary-item"><span class="summary-value">${totalQuiz}</span><span class="summary-label">вопросов самопроверки</span></div>
-          <div class="summary-item"><span class="summary-value">${doneCount} / ${topics.length}</span><span class="summary-label">отмечено изученными</span></div>
+        <p class="home-lead">Конспекты, схемы, таблицы, формулы, горячие клавиши и самопроверка: информация, системы счисления, кодирование, моделирование, Hardware, Software, Windows, Word и Excel. Нажми <kbd>/</kbd> для быстрого поиска.</p>
+        <div class="home-action-bar">
+          <div class="home-cta-row">
+            ${nextTopic ? `<a class="btn btn-primary" href="#${encodeURIComponent(nextTopic.id)}"><span>${escapeHtml(ctaLabel)}</span>${ICONS.arrowRight}</a>` : ''}
+          </div>
+          <div class="home-progress-inline" aria-label="Прогресс освоения курса">
+            <div class="home-progress-text">
+              <span>Изучено <strong>${doneCount} / ${topics.length}</strong> (${pct}%)</span>
+              <span class="home-progress-sep" aria-hidden="true">·</span>
+              <span>${grouped.size} ${pluralRu(grouped.size, 'раздел', 'раздела', 'разделов')}</span>
+              <span class="home-progress-sep" aria-hidden="true">·</span>
+              <span>${totalQuiz} ${pluralRu(totalQuiz, 'вопрос', 'вопроса', 'вопросов')}</span>
+            </div>
+            <div class="home-progress-track" aria-hidden="true">
+              <div class="home-progress-fill" style="transform: scaleX(${topics.length ? doneCount / topics.length : 0});"></div>
+            </div>
+          </div>
         </div>
       </section>
       ${filterHtml}
@@ -387,7 +471,7 @@ window.registerTopic = function (topic) {
       <aside class="toc-aside" aria-label="Оглавление конспекта">
         <div class="toc-heading">На этой странице</div>
         <ul class="toc-list">
-          ${tocEntries.map(item => `<li><a href="javascript:void(0)" data-scroll="${item.id}">${escapeHtml(item.label)}</a></li>`).join('')}
+          ${tocEntries.map(item => `<li><a href="#${encodeURIComponent(item.id)}" data-scroll="${escapeHtml(item.id)}">${escapeHtml(item.label)}</a></li>`).join('')}
         </ul>
       </aside>
     `;
@@ -396,13 +480,13 @@ window.registerTopic = function (topic) {
       <details class="mobile-toc">
         <summary><span>Содержание конспекта (${tocEntries.length})</span>${ICONS.chevDown}</summary>
         <div class="mobile-toc-list">
-          ${tocEntries.map(item => `<a href="javascript:void(0)" data-scroll="${item.id}">${escapeHtml(item.label)}</a>`).join('')}
+          ${tocEntries.map(item => `<a href="#${encodeURIComponent(item.id)}" data-scroll="${escapeHtml(item.id)}">${escapeHtml(item.label)}</a>`).join('')}
         </div>
       </details>
     `;
 
     const sectionsHtml = (topic.sections || []).map(s => `
-      <section class="doc-section" id="sec-${s.id}">
+      <section class="doc-section" id="sec-${escapeHtml(s.id)}">
         <h2>${escapeHtml(s.title)}</h2>
         ${s.html}
       </section>
@@ -416,7 +500,7 @@ window.registerTopic = function (topic) {
         </div>
         ${topic.quiz.map((item, i) => `
           <details class="quiz-item">
-            <summary>${i + 1}. ${item.q}</summary>
+            <summary><span class="quiz-q-text"><span class="quiz-num">${String(i + 1).padStart(2, '0')}</span><span>${item.q}</span></span></summary>
             <div class="quiz-answer">${item.a}</div>
           </details>
         `).join('')}
@@ -460,7 +544,8 @@ window.registerTopic = function (topic) {
     `;
 
     document.querySelectorAll('a[data-scroll]').forEach(a => {
-      a.addEventListener('click', () => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
         const el = document.getElementById(a.getAttribute('data-scroll'));
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         const mob = a.closest('details.mobile-toc');
@@ -472,11 +557,13 @@ window.registerTopic = function (topic) {
     if (doneBtn) {
       doneBtn.addEventListener('click', () => {
         const set = getDoneSet();
-        if (set.has(topic.id)) set.delete(topic.id);
-        else set.add(topic.id);
+        const nowDone = !set.has(topic.id);
+        if (nowDone) set.add(topic.id);
+        else set.delete(topic.id);
         saveDoneSet(set);
         renderSidebar(topic.id);
-        renderTopic(topic.id);
+        doneBtn.classList.toggle('btn-done', nowDone);
+        doneBtn.innerHTML = nowDone ? `${ICONS.check}<span>Изучено</span>` : 'Отметить изученной';
       });
     }
 
@@ -485,7 +572,12 @@ window.registerTopic = function (topic) {
       revealAllBtn.addEventListener('click', () => {
         const hidden = [...document.querySelectorAll('.recall')];
         const anyHidden = hidden.some(el => !el.classList.contains('revealed'));
-        hidden.forEach(el => el.classList.toggle('revealed', anyHidden));
+        hidden.forEach(el => {
+          el.classList.toggle('revealed', anyHidden);
+          if (document.body.classList.contains('recall-mode')) {
+            el.setAttribute('aria-expanded', String(anyHidden));
+          }
+        });
         revealAllBtn.textContent = anyHidden ? 'Скрыть обратно' : 'Показать всё';
       });
     }
@@ -502,6 +594,7 @@ window.registerTopic = function (topic) {
 
     wrapTables();
     setupScrollSpy();
+    syncRecallA11y();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -530,9 +623,13 @@ window.registerTopic = function (topic) {
       if (pos !== -1) {
         const start = Math.max(0, pos - 70);
         const end = Math.min(fullText.length, pos + q.length + 120);
-        let snippet = (start > 0 ? '…' : '') + escapeHtml(fullText.slice(start, end)) + (end < fullText.length ? '…' : '');
+        const rawSlice = fullText.slice(start, end);
         const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-        snippet = snippet.replace(re, '<mark>$1</mark>');
+        const highlighted = rawSlice
+          .split(re)
+          .map((part, i) => (i % 2 === 1 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)))
+          .join('');
+        const snippet = (start > 0 ? '…' : '') + highlighted + (end < fullText.length ? '…' : '');
         matches.push({ topic: t, snippet });
       }
     });
@@ -541,12 +638,14 @@ window.registerTopic = function (topic) {
     document.getElementById('recallBtn').style.display = 'none';
 
     const listHtml = matches.length
-      ? matches.map(m => `
+      ? `<div class="search-results-list">${matches.map(m => `
           <a class="search-result-item" href="#${encodeURIComponent(m.topic.id)}">
-            <div class="search-result-cat">${escapeHtml(m.topic.category || 'Информатика')}</div>
-            <div class="search-result-title">${escapeHtml(m.topic.title)}</div>
+            <div class="search-result-head">
+              <span class="search-result-title">${escapeHtml(m.topic.title)}</span>
+              <span class="search-result-cat">${escapeHtml(m.topic.category || 'Информатика')}</span>
+            </div>
             <p class="search-result-snippet">${m.snippet}</p>
-          </a>`).join('')
+          </a>`).join('')}</div>`
       : `<div class="empty-state">
            <h3>Ничего не нашлось по запросу «${escapeHtml(query)}»</h3>
            <p>Попробуй ввести термин, расширение или клавишу (например: «RAM», «кластер», «Ctrl + J», «TeamViewer», «Prolog»).</p>
@@ -555,7 +654,7 @@ window.registerTopic = function (topic) {
 
     document.getElementById('app').innerHTML = `
       <div class="search-results-head">
-        <h2>Результаты поиска (${matches.length})</h2>
+        <h2>Результаты поиска <span class="search-count">${matches.length}</span></h2>
         <button type="button" class="btn" id="clearSearchBtn">Сбросить поиск</button>
       </div>
       ${listHtml}
@@ -571,7 +670,12 @@ window.registerTopic = function (topic) {
   }
 
   function route() {
-    const hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    let hash = '';
+    try {
+      hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    } catch {
+      hash = '';
+    }
     if (!hash || hash === 'home') {
       renderSidebar(null);
       renderHome();
@@ -588,6 +692,11 @@ window.registerTopic = function (topic) {
     initDrawer();
     initScrollEnhancements();
     initKeyboardShortcuts();
+
+    const printBtn = document.getElementById('printBtn');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
 
     const searchInput = document.getElementById('searchInput');
     searchInput.addEventListener('input', () => {
