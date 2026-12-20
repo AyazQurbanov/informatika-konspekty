@@ -408,7 +408,7 @@ window.registerTopic = function (topic) {
     document.getElementById('app').innerHTML = `
       <section class="home-header">
         <h1>Справочник по информатике</h1>
-        <p class="home-lead">Конспекты, схемы, таблицы, формулы, горячие клавиши и самопроверка: информация, системы счисления, кодирование, моделирование, Hardware, Software, Windows, Word и Excel. Нажми <kbd>/</kbd> для быстрого поиска.</p>
+        <p class="home-lead">Конспекты, схемы, таблицы, формулы, горячие клавиши и самопроверка: информация, системы счисления, кодирование, моделирование, Hardware, Software, Windows, Word, Excel и Access. Нажми <kbd>/</kbd> для быстрого поиска.</p>
         <div class="home-action-bar">
           <div class="home-cta-row">
             ${nextTopic ? `<a class="btn btn-primary" href="#${encodeURIComponent(nextTopic.id)}"><span>${escapeHtml(ctaLabel)}</span>${ICONS.arrowRight}</a>` : ''}
