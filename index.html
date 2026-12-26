@@ -15,6 +15,8 @@
       try {
         var t = localStorage.getItem('infa-site-theme');
         if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+        var f = localStorage.getItem('infa-site-festive');
+        if (f !== 'off') document.documentElement.dataset.festive = 'on';
       } catch (e) {}
     })();
   </script>
@@ -26,6 +28,7 @@
 <body>
   <a class="skip-link" href="#app">Перейти к тексту конспекта</a>
   <div class="overlay" id="overlay" aria-hidden="true"></div>
+  <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
 
   <div class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="Разделы и темы курса">
@@ -55,6 +58,10 @@
       <nav class="sidebar-nav" id="sidebarNav" aria-label="Оглавление курса"></nav>
 
       <div class="sidebar-footer">
+        <div class="festive-note" aria-hidden="true">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>
+          <span>С наступающим Новым годом</span>
+        </div>
         <div class="mobile-font-row">
           <span>Размер шрифта</span>
           <div class="font-scale-group" role="group" aria-label="Размер шрифта на телефоне">
@@ -94,6 +101,10 @@
             <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
             <span>Повторение</span>
           </button>
+          <button type="button" class="btn btn-festive" id="festiveBtn" aria-pressed="true" aria-label="Отключить новогоднее оформление" title="Новогоднее оформление">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>
+            <span>Новый год</span>
+          </button>
           <button type="button" class="btn" id="themeBtn">Тёмная</button>
           <button type="button" class="btn btn-print" id="printBtn" aria-label="Печать или сохранение в PDF">
             <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polyline points="6 9 6 3 18 3 18 9"/><path d="M6 18H3v-8h18v8h-3"/><rect x="6" y="14" width="12" height="7"/></svg>
@@ -103,6 +114,29 @@
 
         <div class="read-progress" aria-hidden="true">
           <div class="read-progress-bar" id="readProgressBar"></div>
+        </div>
+        <div class="festive-garland" aria-hidden="true">
+          <svg viewBox="0 0 1200 22" preserveAspectRatio="xMidYMin slice">
+            <path class="festive-wire" d="M0 1 Q100 13 200 1 Q300 13 400 1 Q500 13 600 1 Q700 13 800 1 Q900 13 1000 1 Q1100 13 1200 1"/>
+            <g class="festive-bulb festive-bulb--pine"><rect x="48" y="4" width="4" height="3"/><polygon points="50,7 54,12 50,17 46,12"/></g>
+            <g class="festive-bulb festive-bulb--gold"><rect x="98" y="7" width="4" height="3"/><polygon points="100,10 104,15 100,20 96,15"/></g>
+            <g class="festive-bulb festive-bulb--berry"><rect x="148" y="4" width="4" height="3"/><polygon points="150,7 154,12 150,17 146,12"/></g>
+            <g class="festive-bulb festive-bulb--frost"><rect x="248" y="4" width="4" height="3"/><polygon points="250,7 254,12 250,17 246,12"/></g>
+            <g class="festive-bulb festive-bulb--berry"><rect x="298" y="7" width="4" height="3"/><polygon points="300,10 304,15 300,20 296,15"/></g>
+            <g class="festive-bulb festive-bulb--gold"><rect x="348" y="4" width="4" height="3"/><polygon points="350,7 354,12 350,17 346,12"/></g>
+            <g class="festive-bulb festive-bulb--pine"><rect x="448" y="4" width="4" height="3"/><polygon points="450,7 454,12 450,17 446,12"/></g>
+            <g class="festive-bulb festive-bulb--frost"><rect x="498" y="7" width="4" height="3"/><polygon points="500,10 504,15 500,20 496,15"/></g>
+            <g class="festive-bulb festive-bulb--berry"><rect x="548" y="4" width="4" height="3"/><polygon points="550,7 554,12 550,17 546,12"/></g>
+            <g class="festive-bulb festive-bulb--gold"><rect x="648" y="4" width="4" height="3"/><polygon points="650,7 654,12 650,17 646,12"/></g>
+            <g class="festive-bulb festive-bulb--pine"><rect x="698" y="7" width="4" height="3"/><polygon points="700,10 704,15 700,20 696,15"/></g>
+            <g class="festive-bulb festive-bulb--frost"><rect x="748" y="4" width="4" height="3"/><polygon points="750,7 754,12 750,17 746,12"/></g>
+            <g class="festive-bulb festive-bulb--berry"><rect x="848" y="4" width="4" height="3"/><polygon points="850,7 854,12 850,17 846,12"/></g>
+            <g class="festive-bulb festive-bulb--gold"><rect x="898" y="7" width="4" height="3"/><polygon points="900,10 904,15 900,20 896,15"/></g>
+            <g class="festive-bulb festive-bulb--pine"><rect x="948" y="4" width="4" height="3"/><polygon points="950,7 954,12 950,17 946,12"/></g>
+            <g class="festive-bulb festive-bulb--frost"><rect x="1048" y="4" width="4" height="3"/><polygon points="1050,7 1054,12 1050,17 1046,12"/></g>
+            <g class="festive-bulb festive-bulb--berry"><rect x="1098" y="7" width="4" height="3"/><polygon points="1100,10 1104,15 1100,20 1096,15"/></g>
+            <g class="festive-bulb festive-bulb--gold"><rect x="1148" y="4" width="4" height="3"/><polygon points="1150,7 1154,12 1150,17 1146,12"/></g>
+          </svg>
         </div>
       </header>
 

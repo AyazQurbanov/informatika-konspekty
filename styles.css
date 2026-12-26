@@ -2076,6 +2076,16 @@ body.drawer-open {
   }
 }
 
+@media (max-width: 1180px) {
+  .btn-festive span {
+    display: none;
+  }
+  .btn-festive {
+    min-width: 36px;
+    padding: 0;
+  }
+}
+
 @media (max-width: 960px) {
   .sidebar {
     width: min(86vw, 312px);
@@ -2140,7 +2150,8 @@ body.drawer-open {
     min-height: 44px;
     padding: 0 11px;
   }
-  .btn-mobile-search {
+  .btn-mobile-search,
+  .btn-festive {
     min-width: 44px;
     padding: 0;
   }
@@ -2273,6 +2284,10 @@ body.drawer-open {
   .recall-banner,
   .topic-footer-nav,
   .back-to-top,
+  .snow-canvas,
+  .festive-garland,
+  .festive-note,
+  #festiveBtn,
   #toggleDoneBtn,
   #toggleAllQuizBtn {
     display: none !important;
@@ -2328,5 +2343,135 @@ body.drawer-open {
   .quiz-item {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+}
+
+/* ==========================================================================
+   15. Toggleable New Year Edition (html[data-festive="on"])
+   ========================================================================== */
+
+.snow-canvas,
+.festive-garland,
+.festive-note {
+  display: none;
+}
+
+.btn-festive-active {
+  background: var(--semantic-pos-bg);
+  border-color: var(--semantic-pos-border);
+  color: var(--semantic-pos);
+  font-weight: 600;
+}
+
+.btn-festive-active:hover {
+  background: var(--semantic-pos-bg);
+  border-color: var(--semantic-pos);
+  color: var(--semantic-pos);
+}
+
+html[data-festive="on"] .snow-canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 150;
+}
+
+html[data-festive="on"] .festive-garland {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 20px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.festive-garland svg {
+  display: block;
+  width: 100%;
+  height: 20px;
+}
+
+.festive-wire {
+  fill: none;
+  stroke: var(--festive-wire);
+  stroke-width: 1.1;
+}
+
+.festive-bulb rect {
+  fill: var(--festive-wire);
+}
+
+.festive-bulb--pine polygon { fill: var(--festive-pine); }
+.festive-bulb--gold polygon { fill: var(--festive-gold); }
+.festive-bulb--berry polygon { fill: var(--festive-berry); }
+.festive-bulb--frost polygon { fill: var(--festive-frost); }
+
+@keyframes festive-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.48; }
+}
+
+html[data-festive="on"] .festive-bulb {
+  animation: festive-breathe 4.4s ease-in-out infinite;
+}
+
+html[data-festive="on"] .festive-bulb:nth-of-type(2n) {
+  animation-duration: 3.8s;
+  animation-delay: -1.2s;
+}
+
+html[data-festive="on"] .festive-bulb:nth-of-type(3n) {
+  animation-duration: 5.1s;
+  animation-delay: -2.4s;
+}
+
+html[data-festive="on"] .festive-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--festive-pine);
+  background: var(--semantic-pos-bg);
+  border: 1px solid var(--semantic-pos-border);
+  border-radius: var(--radius-xs);
+  padding: 5px 8px;
+  margin-bottom: var(--space-3);
+}
+
+html[data-festive="on"] .brand-mark {
+  background: var(--festive-pine);
+}
+
+html[data-festive="on"] .progress-fill,
+html[data-festive="on"] .read-progress-bar {
+  background: var(--festive-pine);
+}
+
+html[data-festive="on"] .content-wrap {
+  padding-top: calc(var(--space-8) + 8px);
+}
+
+@media (max-width: 960px) {
+  html[data-festive="on"] .content-wrap {
+    padding-top: calc(var(--space-6) + 12px);
+  }
+}
+
+@media (max-width: 640px) {
+  html[data-festive="on"] .content-wrap {
+    padding-top: calc(var(--space-5) + 14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-festive="on"] .festive-bulb {
+    animation: none !important;
+    opacity: 0.92;
   }
 }

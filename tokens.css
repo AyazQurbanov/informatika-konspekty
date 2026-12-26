@@ -60,6 +60,13 @@
   --recall-hatch: #c4ccc4;
   --recall-hover: #c5ced8;
 
+  /* Festive Winter Edition Accents (only active when data-festive="on") */
+  --festive-pine: #1b5a38;
+  --festive-gold: #b57a14;
+  --festive-berry: #b53d1e;
+  --festive-frost: #1d4b7a;
+  --festive-wire: #8b96a3;
+
   /* Overlays & Minimal Floating Depth (no glass blur, no fuzzy glow) */
   --scrim: rgba(17, 22, 28, 0.52);
   --selection-bg: #cfe0f2;
@@ -167,6 +174,12 @@
   --recall-hatch: #364254;
   --recall-hover: #31435a;
 
+  --festive-pine: #6dd29b;
+  --festive-gold: #f0c25d;
+  --festive-berry: #f08a65;
+  --festive-frost: #74aae8;
+  --festive-wire: #4a586b;
+
   --scrim: rgba(6, 8, 12, 0.74);
   --selection-bg: rgba(116, 170, 232, 0.28);
   --shadow-sm: none;
@@ -222,6 +235,12 @@
     --recall-bg: #2b3442;
     --recall-hatch: #364254;
     --recall-hover: #31435a;
+
+    --festive-pine: #6dd29b;
+    --festive-gold: #f0c25d;
+    --festive-berry: #f08a65;
+    --festive-frost: #74aae8;
+    --festive-wire: #4a586b;
 
     --scrim: rgba(6, 8, 12, 0.74);
     --selection-bg: rgba(116, 170, 232, 0.28);

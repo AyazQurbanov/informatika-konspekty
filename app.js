@@ -7,6 +7,7 @@ window.registerTopic = function (topic) {
   const STORAGE_THEME = 'infa-site-theme';
   const STORAGE_DONE = 'infa-site-done';
   const STORAGE_SCALE = 'infa-site-font-scale';
+  const STORAGE_FESTIVE = 'infa-site-festive';
 
   const ICONS = {
     book: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="13" y1="9" x2="17" y2="9"/><line x1="13" y1="13" x2="17" y2="13"/></svg>',
@@ -118,6 +119,168 @@ window.registerTopic = function (topic) {
       document.documentElement.dataset.theme = next;
       safeStorageSet(STORAGE_THEME, next);
       sync();
+    });
+  }
+
+  function initFestive() {
+    const btn = document.getElementById('festiveBtn');
+    const canvas = document.getElementById('snowCanvas');
+    if (!btn) return;
+
+    const reducedMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rafId = null;
+    let flakes = [];
+    let w = 0;
+    let h = 0;
+
+    function isActive() {
+      return document.documentElement.dataset.festive === 'on';
+    }
+
+    function isDarkTheme() {
+      const explicit = document.documentElement.dataset.theme;
+      if (explicit) return explicit === 'dark';
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      const ctx = canvas.getContext('2d');
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const targetCount = w < 640 ? 14 : 26;
+      if (flakes.length !== targetCount) {
+        flakes = Array.from({ length: targetCount }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.5 + Math.random() * 2,
+          vy: 0.35 + Math.random() * 0.55,
+          drift: 0.2 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          cross: Math.random() > 0.48
+        }));
+      }
+    }
+
+    function drawFrame(step) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.clearRect(0, 0, w, h);
+
+      const dark = isDarkTheme();
+      const fillPrimary = dark ? 'rgba(152, 193, 240, 0.32)' : 'rgba(29, 75, 122, 0.22)';
+      const fillSecondary = dark ? 'rgba(237, 241, 245, 0.22)' : 'rgba(27, 90, 56, 0.2)';
+
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        if (step) {
+          f.y += f.vy;
+          f.phase += 0.012;
+          f.x += Math.sin(f.phase) * f.drift;
+          if (f.y > h + 8) {
+            f.y = -8;
+            f.x = Math.random() * w;
+          }
+          if (f.x < -8) f.x = w + 8;
+          else if (f.x > w + 8) f.x = -8;
+        }
+
+        ctx.fillStyle = f.cross ? fillPrimary : fillSecondary;
+        const x = Math.round(f.x);
+        const y = Math.round(f.y);
+        if (f.cross) {
+          const s = Math.round(f.r);
+          ctx.fillRect(x - s, y, s * 2 + 1, 1);
+          ctx.fillRect(x, y - s, 1, s * 2 + 1);
+        } else {
+          const s = Math.max(2, Math.round(f.r));
+          ctx.fillRect(x, y, s, s);
+        }
+      }
+    }
+
+    function stopSnow() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, w, h);
+      }
+    }
+
+    function startSnow() {
+      if (!canvas || !isActive()) return;
+      resizeCanvas();
+      if (reducedMotionQuery && reducedMotionQuery.matches) {
+        drawFrame(false);
+        return;
+      }
+      if (rafId !== null) return;
+      function tick() {
+        if (!isActive() || document.hidden) {
+          rafId = null;
+          return;
+        }
+        drawFrame(true);
+        rafId = requestAnimationFrame(tick);
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+      const active = isActive();
+      btn.classList.toggle('btn-festive-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+      const label = active ? 'Отключить новогоднее оформление' : 'Включить новогоднее оформление';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+      if (active) startSnow();
+      else stopSnow();
+    }
+
+    const saved = safeStorageGet(STORAGE_FESTIVE);
+    if (saved === 'off') delete document.documentElement.dataset.festive;
+    else document.documentElement.dataset.festive = 'on';
+
+    sync();
+
+    btn.addEventListener('click', () => {
+      const nextOn = !isActive();
+      if (nextOn) {
+        document.documentElement.dataset.festive = 'on';
+        safeStorageSet(STORAGE_FESTIVE, 'on');
+      } else {
+        delete document.documentElement.dataset.festive;
+        safeStorageSet(STORAGE_FESTIVE, 'off');
+      }
+      sync();
+    });
+
+    window.addEventListener('resize', () => {
+      if (isActive()) {
+        resizeCanvas();
+        if (reducedMotionQuery && reducedMotionQuery.matches) drawFrame(false);
+      }
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!isActive()) return;
+      if (document.hidden) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else {
+        startSnow();
+      }
     });
   }
 
@@ -687,6 +850,7 @@ window.registerTopic = function (topic) {
 
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
+    initFestive();
     initFontScale();
     initRecall();
     initDrawer();
