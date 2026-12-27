@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeCatalog from '../components/HomeCatalog.svelte';
+import { getAllTopics, groupTopicsByCategory, TRAINERS } from '../lib/topics';
+import { withBase } from '../lib/url';
+
+const topics = await getAllTopics();
+const grouped = groupTopicsByCategory(topics);
+
+const catalogTopics = topics.map((t, i) => ({
+  id: t.id,
+  indexCode: String(i + 1).padStart(2, '0'),
+  category: t.category,
+  title: t.title,
+  summary: t.summary,
+  sectionsCount: t.sections.length,
+  quizCount: t.quiz.length,
+  url: withBase(`topics/${encodeURIComponent(t.id)}/`),
+}));
+
+const categories = grouped.map((g) => g.category);
+
+const trainerCards = TRAINERS.map((tr) => ({
+  slug: tr.slug,
+  title: tr.title,
+  badge: tr.badge,
+  summary: tr.summary,
+  url: withBase(`trainers/${tr.slug}/`),
+}));
+---
+
+<BaseLayout
+  title="Справочник по информатике — Конспекты и тренажёры"
+  activeNav="home"
+  breadcrumbs={[{ label: 'Все темы курса' }]}
+>
+  <HomeCatalog
+    client:load
+    topics={catalogTopics}
+    categories={categories}
+    trainers={trainerCards}
+    trainersHubUrl={withBase('trainers/')}
+  />
+</BaseLayout>

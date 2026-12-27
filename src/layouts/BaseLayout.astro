@@ -1,16 +1,53 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import SidebarSearch from '../components/SidebarSearch.svelte';
+import { getAllTopics, groupTopicsByCategory, TRAINERS } from '../lib/topics';
+import { withBase } from '../lib/url';
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  showRecall?: boolean;
+}
+
+const {
+  title,
+  description = 'Учебный справочник по информатике с интерактивными тренажёрами: информация, системы счисления, кодирование, моделирование, Hardware, Software, Windows, Word, Excel и Access.',
+  activeNav = 'home',
+  breadcrumbs = [{ label: 'Все темы курса' }],
+  showRecall = false,
+} = Astro.props;
+
+const topics = await getAllTopics();
+const grouped = groupTopicsByCategory(topics);
+const homeUrl = withBase('');
+const searchIndexUrl = withBase('search-index.json');
+---
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Учебный справочник по информатике: информация, системы счисления, кодирование, моделирование, Hardware, Software, Windows, Word, Excel и базы данных (Access).">
-  <meta name="theme-color" content="#e7e9e4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171b21" media="(prefers-color-scheme: dark)">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Информатика">
-  <title>Справочник по информатике — Конспекты</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='0,0 48,0 64,16 64,64 0,64' fill='%231d4b7a'/%3E%3Ctext x='31' y='42' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23ffffff'%3E01%3C/text%3E%3C/svg%3E">
-  <script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#e7e9e4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#171b21" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Информатика" />
+  <title>{title}</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='0,0 48,0 64,16 64,64 0,64' fill='%231d4b7a'/%3E%3Ctext x='31' y='42' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23ffffff'%3E01%3C/text%3E%3C/svg%3E" />
+  <script is:inline>
     (function () {
       try {
         var t = localStorage.getItem('infa-site-theme');
@@ -20,13 +57,12 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <a class="skip-link" href="#app">Перейти к тексту конспекта</a>
+  <a class="skip-link" href="#app">Перейти к тексту</a>
   <div class="overlay" id="overlay" aria-hidden="true"></div>
   <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
 
@@ -34,11 +70,11 @@
     <aside class="sidebar" id="sidebar" aria-label="Разделы и темы курса">
       <div class="sidebar-top">
         <div class="brand-row">
-          <a href="#home" class="brand" aria-label="Справочник по информатике — на главную">
+          <a href={homeUrl} class="brand" aria-label="Справочник по информатике — на главную">
             <span class="brand-mark" aria-hidden="true">01</span>
             <span>
               <span class="brand-title">Информатика</span>
-              <span class="brand-sub">Справочник конспектов</span>
+              <span class="brand-sub">Справочник · Astro + Svelte</span>
             </span>
           </a>
           <button type="button" class="sidebar-close" id="closeSidebarBtn" aria-label="Закрыть оглавление">
@@ -47,15 +83,49 @@
         </div>
       </div>
 
-      <div class="sidebar-search">
-        <div class="search-field">
-          <svg class="icon icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"/></svg>
-          <input type="search" id="searchInput" name="q" class="search-input" placeholder="Поиск по терминам…" aria-label="Поиск по терминам" autocomplete="off">
-          <span class="search-kbd" aria-hidden="true">/</span>
-        </div>
-      </div>
+      <SidebarSearch client:idle indexUrl={searchIndexUrl} />
 
-      <nav class="sidebar-nav" id="sidebarNav" aria-label="Оглавление курса"></nav>
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Оглавление курса">
+        <a href={homeUrl} class:list={['nav-home', { active: activeNav === 'home' }]}>
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="13" y1="9" x2="17" y2="9"/><line x1="13" y1="13" x2="17" y2="13"/></svg>
+          <span>Все темы курса</span>
+        </a>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Тренажёры (интерактив)</div>
+          <a href={withBase('trainers/')} class:list={['nav-link', { active: activeNav === 'trainers' }]}>
+            <span>Все тренажёры</span>
+            <span class="nav-badge">{TRAINERS.length}</span>
+          </a>
+          {TRAINERS.map((tr) => (
+            <a
+              href={withBase(`trainers/${tr.slug}/`)}
+              class:list={['nav-link', { active: activeNav === `trainer:${tr.slug}` }]}
+            >
+              <span>{tr.shortTitle}</span>
+              <span class="nav-badge">{tr.badge}</span>
+            </a>
+          ))}
+        </div>
+
+        {grouped.map(({ category, items }) => (
+          <div class="nav-group">
+            <div class="nav-group-label">{category}</div>
+            {items.map((t) => (
+              <a
+                href={withBase(`topics/${encodeURIComponent(t.id)}/`)}
+                class:list={['nav-link', { active: activeNav === t.id }]}
+                data-topic-id={t.id}
+              >
+                <span>{t.title}</span>
+                <span class="nav-done-icon" style="display:none;" aria-label="Изучено">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+              </a>
+            ))}
+          </div>
+        ))}
+      </nav>
 
       <div class="sidebar-footer">
         <div class="festive-note" aria-hidden="true">
@@ -71,7 +141,7 @@
         </div>
         <div class="progress-meta">
           <span>Прогресс по курсу</span>
-          <strong id="progressCount">0 из 0</strong>
+          <strong id="progressCount">0 из {topics.length}</strong>
         </div>
         <div class="progress-track" aria-hidden="true">
           <div class="progress-fill" id="progressFill"></div>
@@ -86,7 +156,20 @@
             <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             <span>Темы</span>
           </button>
-          <div class="breadcrumb" id="breadcrumb"><strong>Все темы курса</strong></div>
+          <div class="breadcrumb" id="breadcrumb">
+            {breadcrumbs.map((crumb, i) => (
+              <>
+                {i > 0 && <span class="crumb-sep" aria-hidden="true">/</span>}
+                {i === breadcrumbs.length - 1 ? (
+                  <strong>{crumb.label}</strong>
+                ) : crumb.href ? (
+                  <a href={crumb.href}>{crumb.label}</a>
+                ) : (
+                  <span>{crumb.label}</span>
+                )}
+              </>
+            ))}
+          </div>
         </div>
 
         <div class="topbar-actions">
@@ -97,10 +180,12 @@
             <button type="button" class="font-scale-btn" data-font-action="dec" aria-label="Уменьшить шрифт" title="Уменьшить шрифт">А−</button>
             <button type="button" class="font-scale-btn" data-font-action="inc" aria-label="Увеличить шрифт" title="Увеличить шрифт">А+</button>
           </div>
-          <button type="button" class="btn" id="recallBtn" style="display:none;" aria-pressed="false">
-            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
-            <span>Повторение</span>
-          </button>
+          {showRecall && (
+            <button type="button" class="btn" id="recallBtn" aria-pressed="false">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+              <span>Повторение</span>
+            </button>
+          )}
           <button type="button" class="btn btn-festive" id="festiveBtn" aria-pressed="true" aria-label="Отключить новогоднее оформление" title="Новогоднее оформление">
             <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>
             <span>Новый год</span>
@@ -140,7 +225,9 @@
         </div>
       </header>
 
-      <main class="content-wrap" id="app" tabindex="-1"></main>
+      <main class="content-wrap" id="app" tabindex="-1">
+        <slot />
+      </main>
     </div>
   </div>
 
@@ -149,19 +236,6 @@
     <span>Наверх</span>
   </button>
 
-  <script src="./app.js"></script>
-
-  <script src="./topics/glava1-informatsiya.js"></script>
-  <script src="./topics/glava2-sistemy-schisleniya.js"></script>
-  <script src="./topics/glava3-kodirovanie.js"></script>
-  <script src="./topics/glava4-modelirovanie.js"></script>
-  <script src="./topics/arkhitektura-pk.js"></script>
-  <script src="./topics/vidy-po.js"></script>
-  <script src="./topics/utility.js"></script>
-  <script src="./topics/yazyki-programmirovaniya.js"></script>
-  <script src="./topics/osnovy-windows.js"></script>
-  <script src="./topics/tekstovy-redaktor.js"></script>
-  <script src="./topics/tablichny-redaktor-excel.js"></script>
-  <script src="./topics/bazy-dannykh-access.js"></script>
+  <script src="../scripts/shell.ts"></script>
 </body>
 </html>

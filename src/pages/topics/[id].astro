@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllTopics, getRelatedTrainer, type TopicData } from '../../lib/topics';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const topics = await getAllTopics();
+  return topics.map((topic, idx) => ({
+    params: { id: topic.id },
+    props: {
+      topic,
+      prevTopic: idx > 0 ? topics[idx - 1] : null,
+      nextTopic: idx < topics.length - 1 ? topics[idx + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  topic: TopicData;
+  prevTopic: TopicData | null;
+  nextTopic: TopicData | null;
+}
+
+const { topic, prevTopic, nextTopic } = Astro.props;
+const relatedTrainer = getRelatedTrainer(topic.id);
+
+function wrapTablesHtml(html: string): string {
+  return html
+    .replace(/<table\b/g, '<div class="table-scroll"><table')
+    .replace(/<\/table>/g, '</table></div>');
+}
+
+const tocEntries = topic.sections.map((s) => ({
+  id: `sec-${s.id}`,
+  label: s.shortTitle || s.title,
+}));
+if (topic.quiz.length > 0) {
+  tocEntries.push({ id: 'sec-quiz', label: 'Быстрая самопроверка' });
+}
+---
+
+<BaseLayout
+  title={`${topic.title} — Информатика`}
+  description={topic.summary}
+  activeNav={topic.id}
+  showRecall={true}
+  breadcrumbs={[
+    { label: 'Все темы', href: withBase('') },
+    { label: topic.category },
+    { label: topic.title },
+  ]}
+>
+  <div class="reading-grid">
+    <article class="article-col">
+      <div class="recall-banner" role="status">
+        <span>
+          <strong>Режим повторения включён:</strong> ключевые термины, характеристики и команды скрыты. Нажимай на скрытые фрагменты, чтобы проверить себя.
+        </span>
+        <button type="button" class="btn" id="revealAllBtn">Показать всё</button>
+      </div>
+
+      <header class="topic-header">
+        <div class="topic-header-top">
+          <h1>{topic.title}</h1>
+          <button type="button" class="btn" id="toggleDoneBtn" data-topic-id={topic.id}>
+            Отметить изученной
+          </button>
+        </div>
+        {topic.definitionHtml && <p class="definition-box" set:html={topic.definitionHtml} />}
+      </header>
+
+      {relatedTrainer && (
+        <div class="trainer-callout">
+          <div class="trainer-callout-text">
+            <strong>Практика по этой теме:</strong> {relatedTrainer.title} — {relatedTrainer.summary}
+          </div>
+          <a class="btn btn-primary" href={withBase(`trainers/${relatedTrainer.slug}/`)}>
+            <span>Открыть тренажёр</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+          </a>
+        </div>
+      )}
+
+      <details class="mobile-toc">
+        <summary>
+          <span>Содержание конспекта ({tocEntries.length})</span>
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="mobile-toc-list">
+          {tocEntries.map((item) => (
+            <a href={`#${encodeURIComponent(item.id)}`} data-scroll={item.id}>{item.label}</a>
+          ))}
+        </div>
+      </details>
+
+      {topic.sections.map((s) => (
+        <section class="doc-section" id={`sec-${s.id}`}>
+          <h2>{s.title}</h2>
+          <Fragment set:html={wrapTablesHtml(s.html)} />
+        </section>
+      ))}
+
+      {topic.quiz.length > 0 && (
+        <section class="doc-section" id="sec-quiz">
+          <div class="quiz-head">
+            <h2>Быстрая самопроверка</h2>
+            <div class="quiz-head-actions">
+              <a class="btn" href={withBase('trainers/test/')}>Режим экзамена</a>
+              <button type="button" class="btn" id="toggleAllQuizBtn">Раскрыть все</button>
+            </div>
+          </div>
+          {topic.quiz.map((item, i) => (
+            <details class="quiz-item">
+              <summary>
+                <span class="quiz-q-text">
+                  <span class="quiz-num">{String(i + 1).padStart(2, '0')}</span>
+                  <span set:html={item.q} />
+                </span>
+              </summary>
+              <div class="quiz-answer" set:html={item.a} />
+            </details>
+          ))}
+        </section>
+      )}
+
+      {(prevTopic || nextTopic) && (
+        <nav class="topic-footer-nav" aria-label="Переход между темами">
+          {prevTopic ? (
+            <a class="pager-link prev" href={withBase(`topics/${encodeURIComponent(prevTopic.id)}/`)}>
+              <span class="pager-dir">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                <span>Предыдущая тема</span>
+              </span>
+              <span class="pager-title">{prevTopic.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+          {nextTopic && (
+            <a class="pager-link next" href={withBase(`topics/${encodeURIComponent(nextTopic.id)}/`)}>
+              <span class="pager-dir">
+                <span>Следующая тема</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+              <span class="pager-title">{nextTopic.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
+    </article>
+
+    <aside class="toc-aside" aria-label="Оглавление конспекта">
+      <div class="toc-heading">На этой странице</div>
+      <ul class="toc-list">
+        {tocEntries.map((item) => (
+          <li>
+            <a href={`#${encodeURIComponent(item.id)}`} data-scroll={item.id}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

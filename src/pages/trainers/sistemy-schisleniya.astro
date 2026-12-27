@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NumberSystemTrainer from '../../components/trainers/NumberSystemTrainer.svelte';
+import { withBase } from '../../lib/url';
+---
+
+<BaseLayout
+  title="Тренажёр систем счисления — Информатика"
+  description="Интерактивный конвертер и экзаменационный тренажёр систем счисления (2, 8, 10, 16) с разбором триад, тетрад и деления в столбик."
+  activeNav="trainer:sistemy-schisleniya"
+  breadcrumbs={[
+    { label: 'Все темы', href: withBase('') },
+    { label: 'Тренажёры', href: withBase('trainers/') },
+    { label: 'Системы счисления' },
+  ]}
+>
+  <div class="trainer-page-wrap">
+    <header class="topic-header">
+      <div class="topic-header-top">
+        <h1>Тренажёр: Системы счисления</h1>
+        <a class="btn" href={withBase('topics/glava2-sistemy-schisleniya/')}>Конспект: Глава 2</a>
+      </div>
+      <p class="definition-box">
+        Переводи числа между <strong>двоичной, восьмеричной, десятичной и шестнадцатеричной</strong> системами с наглядными триадами, тетрадами и таблицей остатков или решай случайные задачи экзамена.
+      </p>
+    </header>
+
+    <NumberSystemTrainer client:load />
+  </div>
+</BaseLayout>

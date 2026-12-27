@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AccessQuerySandbox from '../../components/trainers/AccessQuerySandbox.svelte';
+import { withBase } from '../../lib/url';
+---
+
+<BaseLayout
+  title="Песочница запросов Access — Информатика"
+  description="Интерактивная таблица БД Microsoft Access с живыми запросами AND / OR / NOT, шаблонами * и ?, арифметикой и панелью навигации записей."
+  activeNav="trainer:access"
+  breadcrumbs={[
+    { label: 'Все темы', href: withBase('') },
+    { label: 'Тренажёры', href: withBase('trainers/') },
+    { label: 'Запросы Access' },
+  ]}
+>
+  <div class="trainer-page-wrap">
+    <header class="topic-header">
+      <div class="topic-header-top">
+        <h1>Песочница: Запросы Microsoft Access</h1>
+        <a class="btn" href={withBase('topics/bazy-dannykh-access/')}>Конспект: Раздел 10</a>
+      </div>
+      <p class="definition-box">
+        Проверяй запросы с <code>AND</code>, <code>OR</code>, <code>NOT</code>, <code>&lt;&gt;</code>, шаблонами <code>*</code> и <code>?</code> (<code>Like</code>) и арифметикой прямо на учебной таблице автомобилей с живой панелью навигации <code>Record: 1 of N</code>.
+      </p>
+    </header>
+
+    <AccessQuerySandbox client:load />
+  </div>
+</BaseLayout>

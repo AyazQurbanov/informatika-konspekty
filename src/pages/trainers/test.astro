@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExamQuizTrainer from '../../components/trainers/ExamQuizTrainer.svelte';
+import { getAllTopics, groupTopicsByCategory } from '../../lib/topics';
+import { withBase } from '../../lib/url';
+
+const topics = await getAllTopics();
+const categories = groupTopicsByCategory(topics).map((g) => g.category);
+
+const allQuestions = topics.flatMap((t) =>
+  t.quiz.map((item, i) => ({
+    id: `${t.id}-${i}`,
+    topicId: t.id,
+    topicTitle: t.title,
+    category: t.category,
+    q: item.q,
+    a: item.a,
+  }))
+);
+---
+
+<BaseLayout
+  title="Экзаменационный тренажёр — Информатика"
+  description="Интерактивный экзамен по всем 12 темам курса информатики (71 вопрос) с выбором разделов и повторением ошибок."
+  activeNav="trainer:test"
+  breadcrumbs={[
+    { label: 'Все темы', href: withBase('') },
+    { label: 'Тренажёры', href: withBase('trainers/') },
+    { label: 'Экзамен по курсу' },
+  ]}
+>
+  <div class="trainer-page-wrap">
+    <header class="topic-header">
+      <div class="topic-header-top">
+        <h1>Экзаменационный тренажёр по курсу</h1>
+        <a class="btn" href={withBase('')}>Все темы</a>
+      </div>
+      <p class="definition-box">
+        Все <strong>{allQuestions.length} вопросов самопроверки</strong> из 12 тем в режиме случайного билета: выбирай нужные разделы, проверяй ответы и отдельно прогоняй сложные вопросы.
+      </p>
+    </header>
+
+    <ExamQuizTrainer client:load questions={allQuestions} categories={categories} />
+  </div>
+</BaseLayout>

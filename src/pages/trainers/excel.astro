@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExcelTrainer from '../../components/trainers/ExcelTrainer.svelte';
+import { withBase } from '../../lib/url';
+---
+
+<BaseLayout
+  title="Тренажёр формул и ссылок Excel — Информатика"
+  description="Практика копирования относительных, абсолютных и смешанных ссылок ($A$1) и функций SUM, AVERAGE, COUNT, MAX, MIN в Excel."
+  activeNav="trainer:excel"
+  breadcrumbs={[
+    { label: 'Все темы', href: withBase('') },
+    { label: 'Тренажёры', href: withBase('trainers/') },
+    { label: 'Формулы Excel' },
+  ]}
+>
+  <div class="trainer-page-wrap">
+    <header class="topic-header">
+      <div class="topic-header-top">
+        <h1>Тренажёр: Формулы и ссылки Excel</h1>
+        <a class="btn" href={withBase('topics/tablichny-redaktor-excel/')}>Конспект: Раздел 9</a>
+      </div>
+      <p class="definition-box">
+        Отработай копирование ссылок (<code>A1</code>, <code>$A$1</code>, <code>$A1</code>, <code>A$1</code>) на живой сетке и экзаменационные ловушки функций <code>COUNT</code>, <code>SUM</code>, <code>AVERAGE</code>, <code>ROWS</code> и <code>COLUMNS</code>.
+      </p>
+    </header>
+
+    <ExcelTrainer client:load />
+  </div>
+</BaseLayout>
