@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AlgorithmTrainer from '../../components/trainers/AlgorithmTrainer.svelte';
+import { withBase } from '../../lib/url';
+---
+
+<BaseLayout
+  title="Тренажёр: Алгоритмы и трассировка — Информатика"
+  description="Пошаговый симулятор трассировки блок-схем и экзаменационный практикум по Главе 11 (линейные, ветвление, циклы, Евклид)."
+  activeNav="trainer:algoritmy"
+  breadcrumbs={[
+    { label: 'Все темы', href: withBase('') },
+    { label: 'Тренажёры', href: withBase('trainers/') },
+    { label: 'Алгоритмы и трассировка' },
+  ]}
+>
+  <div class="trainer-page-wrap">
+    <header class="topic-header">
+      <div class="topic-header-top">
+        <h1>Тренажёр: Алгоритмы и трассировка</h1>
+        <a class="btn" href={withBase('topics/algoritmy/')}>Конспект: Раздел 11</a>
+      </div>
+      <p class="definition-box">
+        Прошагай ключевые блок-схемы Главы 11 с живой таблицей переменных или реши 8 контрольных задач экзамена ДИМ из § 11.1–11.3 и Обобщающих заданий.
+      </p>
+    </header>
+
+    <AlgorithmTrainer client:load />
+  </div>
+</BaseLayout>
